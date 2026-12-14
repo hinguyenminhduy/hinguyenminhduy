@@ -11,11 +11,11 @@ const RTOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_T
 
 // Giới hạn điểm hợp lý của từng game, để chặn điểm ảo gửi bằng tay.
 const GAMES = {
-  bm: { // Đỡ cầu cùng Duy: mỗi quả tối đa 2 điểm x hệ số combo, thêm 5 khi Duy đỡ hụt
+  bm: { // Đỡ cầu cùng Duy: mỗi quả tối đa 2 điểm x hệ số combo, cộng tối đa 25 cho tuyệt chiêu (20) + phá chiêu (3), hoặc Duy đỡ hụt (5)
     ok(s, h, d) {
       if (!Number.isInteger(h) || h < 1 || h > 4000) return false;
       let max = 0;
-      for (let c = 1; c <= h; c++) max += 2 * (1 + Math.floor(c / 10)) + 5;
+      for (let c = 1; c <= h; c++) max += 2 * (1 + Math.floor(c / 10)) + 25;
       return s <= max && d >= h * 450;
     }
   },
