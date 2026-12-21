@@ -6248,7 +6248,7 @@ const FUNSFX=(()=>{
  }
  const busy=()=>parts.length||pops.length||shake>0||P.sw<.5||O.lean>0||bans.length||flash||shocks.length||bolts.length||pillar||shield||P.hurt>0||O.hurt>0||(O.kot&&O.ko<1)||(P.kot&&P.ko<1)||pLag>pHP+.3||oLag>oHP+.3;
  function loop0(){if(!raf){last=performance.now();raf=requestAnimationFrame(loop)}}
- function loop(now){raf=0;const rdt=Math.min(.05,(now-last)/1000);last=now;
+ function loop(now){raf=0;const rdt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;
   if(slow>0){slow-=rdt;ts=slow>0?.3:1}
   if(state==='play')step(rdt*ts);fxStep(rdt*Math.max(ts,.45),rdt);draw();if(state==='play'||busy())raf=requestAnimationFrame(loop)}
  function rr(x,y,w,h,r){g.beginPath();if(g.roundRect)g.roundRect(x,y,w,h,Math.max(0,Math.min(r,w/2,h/2)));else g.rect(x,y,w,h)}
@@ -6392,7 +6392,7 @@ const FUNSFX=(()=>{
  function fig(c,dir,L){
   const lift=c.jump>0?Math.sin(c.jump*Math.PI)*24*s:0,fy=GY+3*s-lift,now=performance.now();
   const run=Math.abs(c.tx-c.x)>3*s&&!c.kot?Math.sin(now/65):0;
-  g.fillStyle='rgba(0,0,0,.18)';g.beginPath();g.ellipse(c.x,GY+5*s,20*s*(1-lift/(60*s))*(1+c.ko*.6),4.5*s,0,0,Math.PI*2);g.fill();
+  g.fillStyle='rgba(0,0,0,.18)';g.beginPath();g.ellipse(c.x,GY+5*s,Math.max(0,20*s*(1-lift/(60*s))*(1+c.ko*.6)),4.5*s,0,0,Math.PI*2);g.fill();
   g.save();g.translate(c.x-(c.hurt>0?dir*7*s*c.hurt:0),fy);if(c.ko>0)g.rotate(-dir*c.ko*1.35);if(c.lean)g.rotate(dir*c.lean*.55);
   g.strokeStyle=L.legs;g.lineCap='round';g.lineWidth=7*s;g.beginPath();g.moveTo(-6*s,-42*s);g.lineTo(-9*s+run*6*s,-3*s);g.moveTo(6*s,-42*s);g.lineTo(9*s-run*6*s,-3*s);g.stroke();
   g.fillStyle=L.shoe;g.beginPath();g.ellipse(-9*s+run*6*s+dir*3*s,-2*s,7*s,3.6*s,0,0,Math.PI*2);g.fill();g.beginPath();g.ellipse(9*s-run*6*s+dir*3*s,-2*s,7*s,3.6*s,0,0,Math.PI*2);g.fill();
