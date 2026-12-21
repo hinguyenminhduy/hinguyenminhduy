@@ -8174,3 +8174,88 @@ ${coop&&N.host&&!inGame?`<div class="bm-ndiff" role="group" aria-label="Độ kh
  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.2,rootMargin:'0px 0px -6% 0px'});
  els.forEach(e=>io.observe(e));})();
 </script>
+<script id="nmd-perf">
+/* Chống nóng máy (NMD): hiệu ứng lặp mãi đứng yên khi khuất màn hình hoặc khi chuyển app,
+   hiệu ứng vẽ lại nặng (bóng, nền chạy, lọc màu...) chạy khoảng 30 khung mỗi giây, và chế độ nhẹ
+   khi máy bật giảm chuyển động, tiết kiệm pin, tiết kiệm dữ liệu hoặc pin yếu. Không đổi giao diện. */
+(function(){
+ if(window.NMD_PERF)return;
+ const D=document,R=D.documentElement,CHEAP=new Set(['transform','opacity','offset','visibility','translate','scale','rotate','animation-timing-function','animation-composition']);
+ const SELS=[],HEAVY=new Set();
+ function split(sel){const out=[];let d=0,q='',cur='';for(const ch of sel){if(q){cur+=ch;if(ch===q)q='';continue}
+  if(ch==='"'||ch==="'"){q=ch;cur+=ch;continue}if(ch==='('||ch==='[')d++;else if(ch===')'||ch===']')d--;
+  if(ch===','&&!d){out.push(cur.trim());cur='';continue}cur+=ch}if(cur.trim())out.push(cur.trim());return out}
+ function walk(rules){for(const r of rules){
+  if(r.type===7){for(const k of r.cssRules){for(let i=0;i<k.style.length;i++){if(!CHEAP.has(k.style[i])){HEAVY.add(r.name);break}}}continue}
+  if(r.selectorText&&r.style){const a=r.style.getPropertyValue('animation')+' '+r.style.getPropertyValue('animation-iteration-count');if(/infinite/.test(a))SELS.push(...split(r.selectorText))}
+  if(r.cssRules&&r.type!==1){try{walk(r.cssRules)}catch(e){}}}}
+ for(const sh of D.styleSheets){try{walk(sh.cssRules)}catch(e){}}
+ SELS.push('[style*="infinite"]');
+ const PSE=/(::?(?:before|after|first-line|first-letter)|::[\w-]+(?:\([^)]*\))?)\s*$/;
+ const parts=[...new Set(SELS)].map(s=>{const m=s.match(PSE),base=m?s.slice(0,m.index).trim():s,pse=m?m[1]:'';
+  let q=base.replace(/:(?:hover|focus-visible|focus-within|focus|active)\b/g,'').trim();if(!q||/[>+~]\s*$/.test(q))q='';
+  return {s,base,pse,q}});
+ function pre(c,s){return /^html\b/.test(s)?s.replace(/^html/,'html.'+c):/^:root\b/.test(s)?s.replace(/^:root/,':root.'+c):'.'+c+' '+s}
+ const P='{animation-play-state:paused!important}',groups=[];
+ for(let i=0;i<parts.length;i+=40){const ch=parts.slice(i,i+40);
+  groups.push(ch.map(p=>pre('pz-lite',p.s)+','+pre('pz-hid',p.s)));
+  groups.push(ch.filter(p=>p.base&&!/[>+~]\s*$/.test(p.base)).map(p=>p.base+'.pz-off'+p.pse))}
+ const st=D.createElement('style');st.id='nmd-perf-css';D.head.appendChild(st);
+ /* nhóm nào có chỗ trình duyệt không hiểu thì thêm từng cái, để phần còn lại vẫn chạy */
+ try{const sh=st.sheet;for(const g of groups){if(!g.length)continue;try{sh.insertRule(g.join(',')+P,sh.cssRules.length)}catch(e){for(const one of g){try{sh.insertRule(one+P,sh.cssRules.length)}catch(e2){}}}}}catch(e){}
+
+ /* 1) Khuất màn hình thì đứng yên */
+ const QS=[...new Set(parts.filter(p=>p.q).map(p=>p.q))],seen=new WeakSet(),boxOf=new Map(),off=new WeakMap();let io=null;
+ if('IntersectionObserver' in window)io=new IntersectionObserver(es=>{for(const e of es){const set=boxOf.get(e.target);if(!set)continue;off.set(e.target,!e.isIntersecting);for(const el of set)el.classList.toggle('pz-off',!e.isIntersecting)}},{rootMargin:'160px 0px'});
+ function scan(){if(!io)return;for(const q of QS){let list;try{list=D.querySelectorAll(q)}catch(e){continue}
+   for(const el of list){if(seen.has(el))continue;seen.add(el);let box=el.parentElement||el;
+    try{const pos=getComputedStyle(el).position;if(pos==='fixed'||pos==='sticky')box=el}catch(e){}
+    if(box===D.body||box===R||box===D.head)box=el;if(el===D.body||el===R)continue;
+    let set=boxOf.get(box);if(!set){set=new Set();boxOf.set(box,set);io.observe(box)}else if(off.has(box))el.classList.toggle('pz-off',off.get(box));set.add(el)}}
+  for(const [box,set] of boxOf){for(const el of set)if(!el.isConnected)set.delete(el);if(!set.size||!box.isConnected){io.unobserve(box);boxOf.delete(box)}}}
+ let mt=0;function later(){if(mt)return;mt=setTimeout(()=>{mt=0;if(!D.hidden)scan()},800)}
+ scan();if('MutationObserver' in window)new MutationObserver(recs=>{for(const r of recs)for(const n of r.addedNodes)if(n.nodeType===1){later();return}}).observe(D.body,{childList:true,subtree:true});
+
+ /* 2) Chuyển app hoặc tắt màn hình thì đứng yên */
+ function vis(){R.classList.toggle('pz-hid',D.hidden);if(!D.hidden){later();kick();setTimeout(sample,1500)}}
+ D.addEventListener('visibilitychange',vis);addEventListener('pagehide',()=>R.classList.add('pz-hid'));addEventListener('pageshow',vis);
+
+ /* 3) Chế độ nhẹ: giảm chuyển động, tiết kiệm dữ liệu, pin yếu, hoặc iPhone bật nguồn điện thấp */
+ const lite={rm:false,save:false,bat:false,low:false};
+ function apply(){const on=lite.rm||lite.save||lite.bat||lite.low;R.classList.toggle('pz-lite',on);if(!on)kick()}
+ try{const mq=matchMedia('(prefers-reduced-motion: reduce)'),f=e=>{lite.rm=e.matches;apply()};lite.rm=mq.matches;mq.addEventListener?mq.addEventListener('change',f):mq.addListener(f)}catch(e){}
+ try{const c=navigator.connection;if(c){lite.save=!!c.saveData;c.addEventListener&&c.addEventListener('change',()=>{lite.save=!!c.saveData;apply()})}}catch(e){}
+ try{if(navigator.getBattery)navigator.getBattery().then(b=>{const f=()=>{lite.bat=!b.charging&&b.level<=.2;apply()};f();b.addEventListener('levelchange',f);b.addEventListener('chargingchange',f)}).catch(()=>{})}catch(e){}
+ /* Nguồn điện thấp trên iPhone khiến trình duyệt vẽ đều 30 khung mỗi giây: đo nhẹ 75 khung để nhận ra */
+ let sampling=false;function sample(){if(sampling||D.hidden||lite.rm)return;sampling=true;const ts=[];
+  function f(t){if(D.hidden){sampling=false;return}ts.push(t);if(ts.length<75){requestAnimationFrame(f);return}sampling=false;
+   const d=[];for(let i=6;i<ts.length;i++)d.push(ts[i]-ts[i-1]);
+   const thirty=d.filter(x=>x>=28&&x<=40).length/d.length,fast=d.filter(x=>x<22).length/d.length;
+   if(thirty>=.7&&!lite.low){lite.low=true;apply()}else if(fast>=.6&&lite.low){lite.low=false;apply()}}
+  requestAnimationFrame(f)}
+ setTimeout(sample,4000);setInterval(()=>{if(!D.hidden)sample()},60000);
+ apply();
+
+ /* 4) Hiệu ứng vẽ lại nặng chạy khoảng 30 khung mỗi giây thay vì 60, mắt gần như không thấy khác */
+ const driven=new Map();let raf=0,tmo=0,last=0,lastScan=0;
+ function canRun(){return !D.hidden&&!R.classList.contains('pz-lite')}
+ function cssPaused(a){try{const el=a.effect.target,cs=getComputedStyle(el,a.effect.pseudoElement||null),names=cs.animationName.split(','),ps=cs.animationPlayState.split(',');
+   const i=names.findIndex(n=>n.trim()===a.animationName);return (ps[i<0?0:i%ps.length]||'').trim()==='paused'}catch(e){return false}}
+ function pick(now){lastScan=now;let list=[];try{list=D.getAnimations()}catch(e){return}
+  for(const [a,info] of driven){if(!a.effect||!a.effect.target||!a.effect.target.isConnected||a.playState==='idle')driven.delete(a);else info.p=cssPaused(a)}
+  for(const a of list){if(driven.has(a))continue;const n=a.animationName;if(!n||!HEAVY.has(n)||a.playState!=='running')continue;
+   let it=1;try{it=a.effect.getComputedTiming().iterations}catch(e){}if(it!==Infinity)continue;
+   try{a.pause();driven.set(a,{p:false})}catch(e){}}}
+ function tick(now){raf=0;if(!canRun())return;
+  if(now-lastScan>1500)pick(now);
+  if(!last)last=now;const dt=now-last;let active=0;
+  for(const [a,info] of driven){const el=a.effect&&a.effect.target;if(!el||info.p||el.classList.contains('pz-off'))continue;active++;
+   if(dt>=32){try{a.currentTime=(a.currentTime||0)+Math.min(dt,100)}catch(e){driven.delete(a)}}}
+  if(dt>=32)last=now;
+  if(active)raf=requestAnimationFrame(tick);else{last=0;tmo=setTimeout(kick,700)}}
+ function kick(){clearTimeout(tmo);if(!raf&&canRun()&&'getAnimations' in D)raf=requestAnimationFrame(tick)}
+ if(D.readyState==='complete')kick();else addEventListener('load',kick);
+
+ window.NMD_PERF={get lite(){return Object.assign({},lite)},get driven(){return driven.size},get watched(){return boxOf.size},heavy:HEAVY,rescan:scan};
+})();
+</script>
