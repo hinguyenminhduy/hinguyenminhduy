@@ -1,12 +1,13 @@
-// Cây thông điều ước Giáng sinh, web Nguyễn Minh Duy.
+// Cây mai điều ước ngày Tết (trước là Cây thông điều ước Giáng sinh), web Nguyễn Minh Duy.
 // GET  /api/uoc[?o=0]            -> { list:[{i,n,m,k,t}], total, more }   (mới nhất trước, mỗi trang 48)
-// POST /api/uoc {p,n,m,k}        -> treo điều ước mới, trả { ok, w, list, total, more }
+// POST /api/uoc {p,n,m,k}        -> treo bao lì xì điều ước mới, trả { ok, w, list, total, more }
 // POST /api/uoc {a:'xoa',p,i}    -> gỡ điều ước của chính mình (đúng máy đã treo)
 // Dữ liệu nằm chung Upstash Redis với Bảng vàng. Không cần thư viện ngoài: gọi Upstash qua REST bằng fetch.
-//   uoc:w:<id>  JSON {i,n,m,k,t,h}  (h = dấu mã máy, không bao giờ trả ra ngoài), tự hết hạn sau 400 ngày
-//   uoc:z       zset id theo thời gian treo
-//   uoc:n       tổng số điều ước đang treo
-// Muốn gỡ một điều ước không phù hợp: vào Upstash Data Browser, xoá khoá uoc:w:<id> (trang sẽ tự dọn phần còn lại).
+//   mai:w:<id>  JSON {i,n,m,k,t,h}  (h = dấu mã máy, không bao giờ trả ra ngoài), tự hết hạn sau 400 ngày
+//   mai:z       zset id theo thời gian treo
+//   mai:n       tổng số điều ước đang treo
+// Cây mai (21/12/2026) bắt đầu trống: điều ước cũ của cây thông nằm ở khoá uoc:*, không còn hiện, tự hết hạn.
+// Muốn gỡ một điều ước không phù hợp: vào Upstash Data Browser, xoá khoá mai:w:<id> (trang sẽ tự dọn phần còn lại).
 import { createHash, randomBytes } from 'node:crypto';
 
 const RURL = (process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL || '').replace(/\/$/, '');
@@ -95,12 +96,12 @@ const pub = w => ({ i: w.i, n: w.n || '', m: w.m, k: w.k, t: w.t });
 
 async function page(o) {
   const [ids, total] = await redis([
-    ['ZRANGE', 'uoc:z', String(o), String(o + PAGE - 1), 'REV'],
-    ['GET', 'uoc:n']
+    ['ZRANGE', 'mai:z', String(o), String(o + PAGE - 1), 'REV'],
+    ['GET', 'mai:n']
   ]);
   const list = [], gone = [];
   if (ids && ids.length) {
-    const [vals, card] = await redis([['MGET', ...ids.map(i => 'uoc:w:' + i)], ['ZCARD', 'uoc:z']]);
+    const [vals, card] = await redis([['MGET', ...ids.map(i => 'mai:w:' + i)], ['ZCARD', 'mai:z']]);
     ids.forEach((id, j) => {
       let w = null;
       try { w = vals[j] ? JSON.parse(vals[j]) : null; } catch { w = null; }
@@ -108,8 +109,8 @@ async function page(o) {
     });
     // Điều ước đã bị xoá tay (Upstash) hoặc hết hạn: dọn khỏi danh sách và trừ vào tổng.
     if (gone.length) {
-      const [rem] = await redis([['ZREM', 'uoc:z', ...gone]]);
-      if (+rem) await redis([['DECRBY', 'uoc:n', String(+rem)]]);
+      const [rem] = await redis([['ZREM', 'mai:z', ...gone]]);
+      if (+rem) await redis([['DECRBY', 'mai:n', String(+rem)]]);
     }
     return { list, total: Math.max(+total - gone.length || 0, list.length, 0), more: +card - gone.length > o + PAGE };
   }
@@ -144,14 +145,14 @@ export async function POST(req) {
     if (!okId(b.i)) return out({ error: 'du-lieu' }, 400);
     try {
       const rk = ipKey(req);
-      const [, used, raw] = await redis([['SET', rk, '0', 'EX', '600', 'NX'], ['INCR', rk], ['GET', 'uoc:w:' + b.i]]);
+      const [, used, raw] = await redis([['SET', rk, '0', 'EX', '600', 'NX'], ['INCR', rk], ['GET', 'mai:w:' + b.i]]);
       if (+used > RATE * 3) return out({ error: 'nhanh-qua' }, 429);
       let w = null;
       try { w = raw ? JSON.parse(raw) : null; } catch { w = null; }
       if (!w) return out({ ok: true, ...(await page(0)) });
       if (w.h !== h) return out({ error: 'khong-phai' }, 403);
-      const [removed] = await redis([['ZREM', 'uoc:z', b.i], ['DEL', 'uoc:w:' + b.i]]);
-      if (+removed) await redis([['DECR', 'uoc:n']]);
+      const [removed] = await redis([['ZREM', 'mai:z', b.i], ['DEL', 'mai:w:' + b.i]]);
+      if (+removed) await redis([['DECR', 'mai:n']]);
       return out({ ok: true, ...(await page(0)) });
     } catch (e) {
       console.error('uoc xoa', e);
@@ -180,11 +181,11 @@ export async function POST(req) {
     const i = t.toString(36) + randomBytes(3).toString('hex').slice(0, 4);
     const w = { i, n, m, k, t, h };
     await redis([
-      ['SET', 'uoc:w:' + i, JSON.stringify(w), 'EX', String(TTL)],
-      ['ZADD', 'uoc:z', String(t), i],
-      ['INCR', 'uoc:n'],
+      ['SET', 'mai:w:' + i, JSON.stringify(w), 'EX', String(TTL)],
+      ['ZADD', 'mai:z', String(t), i],
+      ['INCR', 'mai:n'],
       ['SET', lk, mh, 'EX', '3600'],
-      ['ZREMRANGEBYRANK', 'uoc:z', '0', String(-(KEEP + 1))]
+      ['ZREMRANGEBYRANK', 'mai:z', '0', String(-(KEEP + 1))]
     ]);
     return out({ ok: true, w: pub(w), ...(await page(0)) });
   } catch (e) {
