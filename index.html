@@ -5470,7 +5470,7 @@ function ui(){
  disc.setAttribute('aria-label',on?'Tắt nhạc nền':'Bật nhạc nền');
  document.getElementById('discstate').textContent=on?'❚❚':'▶';
  document.getElementById('nowplaying').textContent=on?'♪ '+TRACKS[cur].name:wait?'Chạm vào trang để nghe nhạc':'Bấm đĩa để bật nhạc';
- hint.textContent='Chạm là có nhạc ♪';hint.hidden=!wait;
+ hint.textContent='Chạm là có nhạc ♪';hint.hidden=!wait||!!hint._gone;if(!hint.hidden&&!hint._t)hint._t=setTimeout(()=>{hint._gone=1;hint.hidden=true},5000);
  renderTracks();musL.forEach(f=>{try{f()}catch(e){}});
 }
 disc.addEventListener('click',()=>live()?stop():start());
