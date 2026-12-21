@@ -8174,6 +8174,7 @@ ${coop&&N.host&&!inGame?`<div class="bm-ndiff" role="group" aria-label="Độ kh
  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.2,rootMargin:'0px 0px -6% 0px'});
  els.forEach(e=>io.observe(e));})();
 </script>
+<script>if(/nmdperf/.test(location.search)){window.__pe=[];addEventListener("error",e=>window.__pe.push(String(e.message).slice(0,120)+"@"+e.lineno+":"+e.colno))}</script>
 <script id="nmd-perf">
 /* Chống nóng máy (NMD): hiệu ứng lặp mãi đứng yên khi khuất màn hình hoặc khi chuyển app,
    hiệu ứng vẽ lại nặng (bóng, nền chạy, lọc màu...) chạy khoảng 30 khung mỗi giây, và chế độ nhẹ
@@ -8260,9 +8261,10 @@ ${coop&&N.host&&!inGame?`<div class="bm-ndiff" role="group" aria-label="Độ kh
 })();
 </script>
 <script id="nmd-perf-debug">
-(function(){if(!/nmdperf/.test(location.search))return;let errs=[];addEventListener('error',e=>errs.push(String(e.message).slice(0,80)));
+(function(){if(!/nmdperf/.test(location.search))return;
  const b=document.createElement('pre');b.style.cssText='position:fixed;left:4px;bottom:4px;z-index:99999;background:#000c;color:#0f0;font:11px monospace;padding:6px;margin:0;max-width:96vw;white-space:pre-wrap;pointer-events:none';document.body.appendChild(b);
- setInterval(()=>{const P=window.NMD_PERF,A=document.getAnimations();let run=0,pau=0,heavyRun=0;for(const a of A){if(a.playState==='running'){run++;if(a.animationName&&P.heavy.has(a.animationName))heavyRun++}else if(a.playState==='paused')pau++}
-  const sh=document.getElementById('nmd-perf-css').sheet;
-  b.textContent='perf '+JSON.stringify(P.lite)+' rules:'+sh.cssRules.length+' heavyKF:'+P.heavy.size+'\ndriven:'+P.driven+' watched:'+P.watched+' pzoff:'+document.querySelectorAll('.pz-off').length+'\nanims run:'+run+' paused:'+pau+' heavyRunning:'+heavyRun+' cls:'+document.documentElement.className+'\nerr:'+errs.join(' | ')},1000)})();
+ setInterval(()=>{try{const P=window.NMD_PERF;if(!P){b.textContent='NO NMD_PERF; err:'+(window.__pe||[]).join(' | ');return}
+  const A=document.getAnimations();let run=0,pau=0,heavyRun=0;for(const a of A){if(a.playState==='running'){run++;if(a.animationName&&P.heavy.has(a.animationName))heavyRun++}else if(a.playState==='paused')pau++}
+  const st=document.getElementById('nmd-perf-css'),n=st&&st.sheet?st.sheet.cssRules.length:-1;
+  b.textContent='perf '+JSON.stringify(P.lite)+' rules:'+n+' heavyKF:'+P.heavy.size+'\ndriven:'+P.driven+' watched:'+P.watched+' pzoff:'+document.querySelectorAll('.pz-off').length+'\nanims run:'+run+' paused:'+pau+' heavyRunning:'+heavyRun+' cls:'+document.documentElement.className+'\nerr:'+(window.__pe||[]).join(' | ')}catch(e){b.textContent='DBG ERR '+e.message}},1000)})();
 </script>
