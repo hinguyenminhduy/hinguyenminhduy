@@ -8241,7 +8241,7 @@ ${coop&&N.host&&!inGame?`<div class="bm-ndiff" role="group" aria-label="Độ kh
  function cssPaused(a){try{const el=a.effect.target,cs=getComputedStyle(el,a.effect.pseudoElement||null),names=cs.animationName.split(','),ps=cs.animationPlayState.split(',');
    const i=names.findIndex(n=>n.trim()===a.animationName);return (ps[i<0?0:i%ps.length]||'').trim()==='paused'}catch(e){return false}}
  function pick(now){lastScan=now;let list=[];try{list=D.getAnimations()}catch(e){return}
-  for(const [a,info] of driven){if(!a.effect||!a.effect.target||!a.effect.target.isConnected||a.playState==='idle')driven.delete(a);else info.p=cssPaused(a)}
+  for(const [a,info] of driven){if(!a.effect||!a.effect.target||!a.effect.target.isConnected||a.playState==='idle')driven.delete(a);else if(!a.effect.target.classList.contains('pz-off'))info.p=cssPaused(a)}
   for(const a of list){if(driven.has(a))continue;const n=a.animationName;if(!n||!HEAVY.has(n)||a.playState!=='running')continue;
    let it=1;try{it=a.effect.getComputedTiming().iterations}catch(e){}if(it!==Infinity)continue;
    try{a.pause();driven.set(a,{p:false})}catch(e){}}}
