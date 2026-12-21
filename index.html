@@ -3566,7 +3566,7 @@ button.rb-dl:disabled{opacity:.7;cursor:progress}
 .fn-nav a i{font-style:normal}
 .fn-nav a:hover{border-color:var(--pink);transform:translateY(-1px);box-shadow:0 6px 14px rgba(20,22,41,.08)}
 .fn-nav a:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
-#p-fun>.card,#p-fun>.fun>.card{scroll-margin-top:84px}
+#p-fun>.card,#p-fun>.fun>.card,#p-game>.card,#p-game>.fun>.card{scroll-margin-top:84px}
 .lb.none .lb-body{display:none}
 .lb.none .lb-me{margin-top:4px}
 @media (max-width:900px){.fn-nav{flex-wrap:nowrap;margin-left:-16px;margin-right:-16px;padding:2px 16px 4px}}
@@ -3577,23 +3577,23 @@ button.rb-dl:disabled{opacity:.7;cursor:progress}
 .sx.sx-ov:not(.sx-end):not(.sx-start){-webkit-mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 34px),transparent)}
 .sx.sx-ov.sx-end:not(.sx-start){-webkit-mask-image:linear-gradient(90deg,transparent,#000 22px);mask-image:linear-gradient(90deg,transparent,#000 22px)}
 @media (max-width:620px){
- #p-fun>.eyebrow{margin-bottom:2px}
- #p-fun>h2{margin-bottom:12px}
+ #p-fun>.eyebrow, #p-game>.eyebrow{margin-bottom:2px}
+ #p-fun>h2, #p-game>h2{margin-bottom:12px}
  .fn-nav{margin-bottom:14px}
  .fn-nav a{padding:7px 12px;font-size:.84rem}
- #p-fun>.card,#p-fun>.fun>.card{scroll-margin-top:110px}
- #p-fun>.card,#p-fun>.fun{margin-left:-8px;margin-right:-8px}
- #p-fun>.fun,#p-fun>.card+.card,#p-fun>.fun+.card{margin-top:14px!important}
- #p-fun .fun{gap:14px}
- #p-fun .card{padding:16px 12px 14px;gap:8px}
- #p-fun .card>p{font-size:.9rem;line-height:1.5;margin:0}
- #p-fun .card>.eyebrow{margin:0}
+ #p-fun>.card,#p-fun>.fun>.card, #p-game>.card,#p-game>.fun>.card{scroll-margin-top:110px}
+ #p-fun>.card,#p-fun>.fun, #p-game>.card,#p-game>.fun{margin-left:-8px;margin-right:-8px}
+ #p-fun>.fun,#p-fun>.card+.card,#p-fun>.fun+.card, #p-game>.fun,#p-game>.card+.card,#p-game>.fun+.card{margin-top:14px!important}
+ #p-fun .fun, #p-game .fun{gap:14px}
+ #p-fun .card, #p-game .card{padding:16px 12px 14px;gap:8px}
+ #p-fun .card>p, #p-game .card>p{font-size:.9rem;line-height:1.5;margin:0}
+ #p-fun .card>.eyebrow, #p-game .card>.eyebrow{margin:0}
  /* cây mai */
  .xm-top{gap:10px}
  .xm-pills{gap:6px}
- #p-fun .sx{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
- #p-fun .sx::-webkit-scrollbar{display:none}
- #p-fun .sx>*{flex:none}
+ #p-fun .sx, #p-game .sx{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+ #p-fun .sx::-webkit-scrollbar, #p-game .sx::-webkit-scrollbar{display:none}
+ #p-fun .sx>*, #p-game .sx>*{flex:none}
  .xm-pill{font-size:.78rem;padding:6px 10px}
  .xm-scene{height:440px;margin:0 -6px}
  .xm-body{gap:12px}
@@ -3698,6 +3698,7 @@ button.rb-dl:disabled{opacity:.7;cursor:progress}
     <nav aria-label="Điều hướng chính"><ul id="nav">
       <li><a href="#home">Trang chủ</a></li>
       <li><a href="#fun">Góc giải trí</a></li>
+      <li><a href="#game">Game</a></li>
       <li><a href="#tools">Tiện ích</a></li>
       <li><a href="#work">Công việc</a></li>
       <li><a href="#about">Về mình</a></li>
@@ -3739,7 +3740,7 @@ button.rb-dl:disabled{opacity:.7;cursor:progress}
     <div class="eyebrow">Khám phá</div>
     <h2 style="margin-bottom:18px">Có gì trong web của mình?</h2>
     <div class="ov-grid">
-      <div class="ov vm-rv" style="--c:#1fae6b;--i:0"><a class="ov-a" href="#fun"><span class="ov-top"><span class="ov-ic oi-fun" aria-hidden="true"><b>🎮</b><i class="n1">♪</i><i class="n2">♫</i><i class="n3">♪</i></span><span class="ov-tt"><small class="ov-sub">Thư giãn</small><b class="ov-h">Góc giải trí</b></span><span class="ov-go" aria-hidden="true">→</span></span><span class="ov-p">Cây mai điều ước ngày Tết, game Tỉ Thí Cầu Lông leo 8 màn hoặc đấu online với bạn bè, đố vui hack não, vòng quay ăn gì, playlist chill và thông điệp may mắn.</span></a><span class="ov-chips" role="group" aria-label="Đi nhanh tới Góc giải trí"><a href="#fun" data-to="bm">Tỉ Thí Cầu Lông</a><a href="#fun" data-to="quiz">Đố vui</a><a href="#fun" data-to="eat">Bữa nay ăn gì</a></span></div>
+      <div class="ov vm-rv" style="--c:#1fae6b;--i:0"><a class="ov-a" href="#fun"><span class="ov-top"><span class="ov-ic oi-fun" aria-hidden="true"><b>🎮</b><i class="n1">♪</i><i class="n2">♫</i><i class="n3">♪</i></span><span class="ov-tt"><small class="ov-sub">Thư giãn</small><b class="ov-h">Góc giải trí</b></span><span class="ov-go" aria-hidden="true">→</span></span><span class="ov-p">Cây mai điều ước ngày Tết, vòng quay ăn gì, playlist chill, thông điệp may mắn, và mục Game riêng: Tỉ Thí Cầu Lông leo 8 màn hoặc đấu online với bạn bè, đố vui hack não.</span></a><span class="ov-chips" role="group" aria-label="Đi nhanh tới Góc giải trí"><a href="#game" data-to="bm">Tỉ Thí Cầu Lông</a><a href="#game" data-to="quiz">Đố vui</a><a href="#fun" data-to="eat">Bữa nay ăn gì</a></span></div>
       <div class="ov vm-rv" style="--c:#ff8a00;--i:1"><a class="ov-a" href="#tools"><span class="ov-top"><span class="ov-ic oi-tools" aria-hidden="true"><b>🧰</b><i class="gear">⚙️</i></span><span class="ov-tt"><small class="ov-sub">Tài khoản & tài nguyên</small><b class="ov-h">Tiện ích</b></span><span class="ov-go" aria-hidden="true">→</span></span><span class="ov-p">Thuê Netflix, CapCut, Canva; tải miễn phí preset, SFX, meme, text effect, câu lệnh AI và xem đồ mình đang dùng.</span></a><span class="ov-chips" role="group" aria-label="Đi nhanh tới Tiện ích"><a href="#tools" data-to="tai-khoan">Tài khoản</a><a href="#tools" data-to="tai-nguyen">Tài nguyên</a><a href="#tools" data-to="do-dung">Linh Ta Linh Tinh</a></span></div>
       <div class="ov vm-rv" style="--c:#ff3e7f;--i:2"><a class="ov-a" href="#work"><span class="ov-top"><span class="ov-ic oi-work" aria-hidden="true"><b>🎬</b><i class="rec"></i></span><span class="ov-tt"><small class="ov-sub">Đa Nền Tảng</small><b class="ov-h">Công việc</b></span><span class="ov-go" aria-hidden="true">→</span></span><span class="ov-p">Việc kỹ thuật mình nhận, hợp tác cho nhãn hàng kèm số liệu kênh, và các kênh TikTok, Facebook, YouTube, Instagram.</span></a><span class="ov-chips" role="group" aria-label="Đi nhanh tới Công việc"><a href="#work" data-to="ky-thuat">Kỹ thuật</a><a href="#hop-tac">Hợp tác</a><a href="#cac-kenh">Các kênh</a></span></div>
       <div class="ov vm-rv" style="--c:#6a4cff;--i:3"><a class="ov-a" href="#about"><span class="ov-top"><span class="ov-ic oi-about" aria-hidden="true"><img data-av alt="" width="56" height="56"><i class="wave">👋</i></span><span class="ov-tt"><small class="ov-sub">Định hướng</small><b class="ov-h">Về mình</b></span><span class="ov-go" aria-hidden="true">→</span></span><span class="ov-p">Sứ mệnh, thành tựu trên các nền tảng, video nổi bật, giá trị cốt lõi và lời hứa năm điều mình luôn giữ.</span></a><span class="ov-chips" role="group" aria-label="Đi nhanh tới Về mình"><a href="#about" data-to="dinh-huong">Sứ mệnh</a><a href="#about" data-to="share">Thành tựu</a><a href="#about" data-to="cam-ket">Lời cam kết</a></span></div>
@@ -4212,8 +4213,7 @@ button.rb-dl:disabled{opacity:.7;cursor:progress}
   <h2>Nghỉ tay chút nào</h2>
   <nav class="fn-nav" aria-label="Đi nhanh tới mục">
     <a href="#fun" data-go="noel"><i aria-hidden="true">🌼</i>Cây mai điều ước</a>
-    <a href="#fun" data-go="bm"><i aria-hidden="true">🏸</i>Tỉ Thí Cầu Lông</a>
-    <a href="#fun" data-go="quiz"><i aria-hidden="true">🧠</i>Đố vui</a>
+    <a href="#game"><i aria-hidden="true">🎮</i>Game</a>
     <a href="#fun" data-go="eat"><i aria-hidden="true">🍜</i>Ăn gì?</a>
     <a href="#fun" data-go="playlist"><i aria-hidden="true">🎵</i>Playlist</a>
     <a href="#fun" data-go="lucky"><i aria-hidden="true">💌</i>Thông điệp</a>
@@ -4583,6 +4583,71 @@ button.rb-dl:disabled{opacity:.7;cursor:progress}
       </div>
     </div>
   </section>
+  <section class="card eat" id="eat" aria-labelledby="eat-h">
+    <button class="gt-snd fx-snd" type="button" aria-pressed="true">🔊 Có tiếng</button>
+    <div class="eyebrow">Đói chưa?</div>
+    <h3 id="eat-h">Bữa nay ăn <em>gì?</em> 🎡</h3>
+    <p class="ew-sub">Chọn bữa, ăn cùng ai, túi tiền, rồi để vòng quay chọn món giúp bạn.</p>
+    <div class="ew">
+      <div class="ew-ctl">
+        <div class="ew-row"><span class="ew-lb" id="ewL-m">Bữa nào</span><div class="ew-chips" data-k="m" role="group" aria-labelledby="ewL-m"></div></div>
+        <div class="ew-row"><span class="ew-lb" id="ewL-w">Ăn cùng ai</span><div class="ew-chips" data-k="w" role="group" aria-labelledby="ewL-w"></div>
+          <div class="ew-ppl" id="ewPpl" hidden><button type="button" id="ewMinus" aria-label="Bớt một người">−</button><output id="ewN" aria-live="polite">4 người</output><button type="button" id="ewPlus" aria-label="Thêm một người">+</button></div></div>
+        <div class="ew-row"><span class="ew-lb" id="ewL-b">Túi tiền</span><div class="ew-chips" data-k="b" role="group" aria-labelledby="ewL-b"></div></div>
+        <div class="ew-row"><span class="ew-lb" id="ewL-t">Thời tiết</span><div class="ew-chips" data-k="t" role="group" aria-labelledby="ewL-t"></div></div>
+        <label class="ew-veg"><input type="checkbox" id="ewVeg"><span class="ew-sw" aria-hidden="true"></span><span>🌱 Mình ăn chay</span></label>
+      </div>
+      <div class="ew-side">
+        <div class="ew-wheel" id="ewWheel">
+          <span class="ew-pin" id="ewPin" aria-hidden="true"></span>
+          <div class="ew-clip"><div class="ew-rot" id="ewRot"></div></div>
+          <button class="ew-hub" id="ewHub" type="button" aria-label="Quay vòng quay chọn món">QUAY</button>
+          <div class="ew-fx" id="ewFx" aria-hidden="true"></div>
+        </div>
+        <p class="ew-cnt" id="ewCnt"></p>
+        <button class="btn ew-shuf" id="ewShuf" type="button">🎲 Đổi bộ món trên vòng</button>
+      </div>
+      <div class="ew-res" id="ewRes" aria-live="polite"></div>
+    </div>
+  </section>
+  <div class="fun" style="margin-top:24px">
+    <div class="card pl" id="playlist">
+      <h3>Playlist NMD 🎧</h3>
+      <p class="pl-sub">Nhạc vẫn chạy khi bạn chuyển trang.</p>
+      <ul class="tracks" id="tracks"></ul>
+    </div>
+    <div class="card lucky" id="lucky">
+      <div class="eyebrow">Thông điệp hôm nay</div>
+      <h3>Rút một thông điệp <em>may mắn</em> 🍀</h3>
+      <p class="lk-sub">Nghĩ về điều bạn đang mong rồi mở phong bì nha. Có <b id="lkN">79</b> lời nhắn đang chờ!</p>
+      <div class="lk-stage">
+        <span class="lk-rays" aria-hidden="true"></span>
+        <i class="lk-sp a" aria-hidden="true">✦</i><i class="lk-sp b" aria-hidden="true">✦</i><i class="lk-sp c" aria-hidden="true">✦</i><i class="lk-sp d" aria-hidden="true">✦</i><i class="lk-sp e" aria-hidden="true">✦</i>
+        <button class="lk-envbtn" id="lkOpen" type="button" aria-label="Mở phong bì để nhận thông điệp may mắn">
+          <span class="lk-env" aria-hidden="true"><span class="lk-back"></span><span class="lk-letter"><i>🍀</i><b>DÀNH CHO BẠN</b></span><span class="lk-front"></span><span class="lk-flap"></span><i class="lk-seal">✦</i></span>
+          <span class="lk-hint">🎁 Bấm để nhận thông điệp</span>
+        </button>
+        <div class="lk-res" id="lkRes" hidden aria-live="polite"></div>
+        <div class="lk-fx" id="lkFx" aria-hidden="true"></div>
+      </div>
+      <div class="lk-acts" id="lkActs" hidden>
+        <button class="btn lk-again" id="lkAgain" type="button">🔄 Rút thông điệp khác</button>
+        <button class="btn" id="lkCopy" type="button">📋 Chép lời nhắn</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== BÀI VIẾT: NHÌN LẠI MỘT NĂM ========== -->
+<!-- ========== GAME ========== -->
+<div class="page" id="p-game">
+  <div class="eyebrow">Góc game</div>
+  <h2>Vào trận thôi 🎮</h2>
+  <nav class="fn-nav" aria-label="Chọn game">
+    <a href="#game" data-go="bm"><i aria-hidden="true">🏸</i>Tỉ Thí Cầu Lông</a>
+    <a href="#game" data-go="quiz"><i aria-hidden="true">🧠</i>Đố vui</a>
+    <a href="#fun"><i aria-hidden="true">🌼</i>Góc giải trí</a>
+  </nav>
   <section class="card bm" id="bm" aria-labelledby="bm-h">
     <button class="gt-snd fx-snd" type="button" aria-pressed="true">🔊 Có tiếng</button>
     <div class="eyebrow">Mini game</div>
@@ -4681,62 +4746,8 @@ button.rb-dl:disabled{opacity:.7;cursor:progress}
       <div class="lb-fx" aria-hidden="true"></div>
     </div>
   </section>
-  <section class="card eat" id="eat" aria-labelledby="eat-h">
-    <button class="gt-snd fx-snd" type="button" aria-pressed="true">🔊 Có tiếng</button>
-    <div class="eyebrow">Đói chưa?</div>
-    <h3 id="eat-h">Bữa nay ăn <em>gì?</em> 🎡</h3>
-    <p class="ew-sub">Chọn bữa, ăn cùng ai, túi tiền, rồi để vòng quay chọn món giúp bạn.</p>
-    <div class="ew">
-      <div class="ew-ctl">
-        <div class="ew-row"><span class="ew-lb" id="ewL-m">Bữa nào</span><div class="ew-chips" data-k="m" role="group" aria-labelledby="ewL-m"></div></div>
-        <div class="ew-row"><span class="ew-lb" id="ewL-w">Ăn cùng ai</span><div class="ew-chips" data-k="w" role="group" aria-labelledby="ewL-w"></div>
-          <div class="ew-ppl" id="ewPpl" hidden><button type="button" id="ewMinus" aria-label="Bớt một người">−</button><output id="ewN" aria-live="polite">4 người</output><button type="button" id="ewPlus" aria-label="Thêm một người">+</button></div></div>
-        <div class="ew-row"><span class="ew-lb" id="ewL-b">Túi tiền</span><div class="ew-chips" data-k="b" role="group" aria-labelledby="ewL-b"></div></div>
-        <div class="ew-row"><span class="ew-lb" id="ewL-t">Thời tiết</span><div class="ew-chips" data-k="t" role="group" aria-labelledby="ewL-t"></div></div>
-        <label class="ew-veg"><input type="checkbox" id="ewVeg"><span class="ew-sw" aria-hidden="true"></span><span>🌱 Mình ăn chay</span></label>
-      </div>
-      <div class="ew-side">
-        <div class="ew-wheel" id="ewWheel">
-          <span class="ew-pin" id="ewPin" aria-hidden="true"></span>
-          <div class="ew-clip"><div class="ew-rot" id="ewRot"></div></div>
-          <button class="ew-hub" id="ewHub" type="button" aria-label="Quay vòng quay chọn món">QUAY</button>
-          <div class="ew-fx" id="ewFx" aria-hidden="true"></div>
-        </div>
-        <p class="ew-cnt" id="ewCnt"></p>
-        <button class="btn ew-shuf" id="ewShuf" type="button">🎲 Đổi bộ món trên vòng</button>
-      </div>
-      <div class="ew-res" id="ewRes" aria-live="polite"></div>
-    </div>
-  </section>
-  <div class="fun" style="margin-top:24px">
-    <div class="card pl" id="playlist">
-      <h3>Playlist NMD 🎧</h3>
-      <p class="pl-sub">Nhạc vẫn chạy khi bạn chuyển trang.</p>
-      <ul class="tracks" id="tracks"></ul>
-    </div>
-    <div class="card lucky" id="lucky">
-      <div class="eyebrow">Thông điệp hôm nay</div>
-      <h3>Rút một thông điệp <em>may mắn</em> 🍀</h3>
-      <p class="lk-sub">Nghĩ về điều bạn đang mong rồi mở phong bì nha. Có <b id="lkN">79</b> lời nhắn đang chờ!</p>
-      <div class="lk-stage">
-        <span class="lk-rays" aria-hidden="true"></span>
-        <i class="lk-sp a" aria-hidden="true">✦</i><i class="lk-sp b" aria-hidden="true">✦</i><i class="lk-sp c" aria-hidden="true">✦</i><i class="lk-sp d" aria-hidden="true">✦</i><i class="lk-sp e" aria-hidden="true">✦</i>
-        <button class="lk-envbtn" id="lkOpen" type="button" aria-label="Mở phong bì để nhận thông điệp may mắn">
-          <span class="lk-env" aria-hidden="true"><span class="lk-back"></span><span class="lk-letter"><i>🍀</i><b>DÀNH CHO BẠN</b></span><span class="lk-front"></span><span class="lk-flap"></span><i class="lk-seal">✦</i></span>
-          <span class="lk-hint">🎁 Bấm để nhận thông điệp</span>
-        </button>
-        <div class="lk-res" id="lkRes" hidden aria-live="polite"></div>
-        <div class="lk-fx" id="lkFx" aria-hidden="true"></div>
-      </div>
-      <div class="lk-acts" id="lkActs" hidden>
-        <button class="btn lk-again" id="lkAgain" type="button">🔄 Rút thông điệp khác</button>
-        <button class="btn" id="lkCopy" type="button">📋 Chép lời nhắn</button>
-      </div>
-    </div>
-  </div>
 </div>
 
-<!-- ========== BÀI VIẾT: NHÌN LẠI MỘT NĂM ========== -->
 <div class="page" id="p-nhin-lai-1-nam">
   <article class="recap" aria-labelledby="rc-h">
     <div class="rc-prog" aria-hidden="true"><i id="rcBar"></i></div>
@@ -5330,7 +5341,7 @@ document.querySelectorAll('[role=tab]').forEach(b=>b.addEventListener('click',()
 }));
 
 /* router */
-const PAGES=['home','about','work','tools','fun','contact','nhin-lai-1-nam','bai-hau-truong-web','bai-quay-tiktok','bai-quay-chill','bai-ai-kich-ban','bai-phim-tat','bai-cau-long','bai-chinh-mau','bai-bao-gia'];
+const PAGES=['home','about','work','tools','fun','game','contact','nhin-lai-1-nam','bai-hau-truong-web','bai-quay-tiktok','bai-quay-chill','bai-ai-kich-ban','bai-phim-tat','bai-cau-long','bai-chinh-mau','bai-bao-gia'];
 function route(){
  const h0=location.hash.slice(1),h=h0==='blog'?'about':(h0==='hop-tac'||h0==='cac-kenh')?'work':h0;const id=PAGES.includes(h)?h:'home';
  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+id));
@@ -5864,7 +5875,7 @@ const FUNSFX=(()=>{
 (()=>{
  const stage=document.getElementById('bmStage');if(!stage)return;
  const $=id=>document.getElementById(id),cv=$('bmCv'),g=cv.getContext('2d');
- const eS=$('bmScore'),eC=$('bmCombo'),eB=$('bmBest'),ov=$('bmOv'),ovI=$('bmOvI'),ovT=$('bmOvT'),ovP=$('bmOvP'),go=$('bmGo'),go2=$('bmGo2'),hitB=$('bmHit'),spB=$('bmSp'),spT=$('bmSpT'),lvc=$('bmLvc'),tip=$('bmTip'),page=$('p-fun');
+ const eS=$('bmScore'),eC=$('bmCombo'),eB=$('bmBest'),ov=$('bmOv'),ovI=$('bmOvI'),ovT=$('bmOvT'),ovP=$('bmOvP'),go=$('bmGo'),go2=$('bmGo2'),hitB=$('bmHit'),spB=$('bmSp'),spT=$('bmSpT'),lvc=$('bmLvc'),tip=$('bmTip'),page=$('p-game');
  let eL=[...$('bmLives').children];
  const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
  const pick=a=>a[Math.random()*a.length|0];
@@ -6814,7 +6825,7 @@ const FUNSFX=(()=>{
   banner('⚔️ VÀO TRẬN!',(G.m==='coop'?'Đấu 2 bot '+NDIFF[G.b].n+': ':'Đối thủ: ')+opp,'#6a4cff','#ff3e7f','p',1.7,1);
   tip.textContent=pl.filter(p=>p.sd===mine).length>1?'Cầu bay tới ai thì người đó đánh: có mũi tên vàng trên đầu là tới lượt bạn. Hạ thanh máu phe kia về 0 là thắng!':'Đánh trúng để trừ máu đối thủ, để lọt cầu là mất máu. Đầy năng lượng thì tung tuyệt chiêu (phím E)!';
   later(1.8,()=>serveIf(Math.max(0,Math.min(pl.length-1,d.sv|0))));
-  if(page&&!page.classList.contains('on'))location.hash='#fun';
+  if(page&&!page.classList.contains('on'))location.hash='#game';
   const rc=stage.getBoundingClientRect();if(rc.top<0||rc.bottom>innerHeight)stage.scrollIntoView({behavior:RM()?'auto':'smooth',block:'center'});
   loop0();hubUI();roomUI();
   try{cv.focus({preventScroll:true})}catch(e){}
@@ -7160,7 +7171,7 @@ const FUNSFX=(()=>{
   ov.hidden=false;draw();
  }
  /* --- khu Chơi với bạn bên dưới sân --- */
- const invURL=()=>location.origin+location.pathname+'?phong='+N.c+'#fun';
+ const invURL=()=>location.origin+location.pathname+'?phong='+N.c+'#game';
  async function copyInv(){if(!N)return;const u=invURL(),t='Vào tỉ thí cầu lông với mình nè! Mã phòng '+N.c+': '+u;try{await navigator.clipboard.writeText(t);hMsg('📋 Đã chép link mời, dán gửi bạn bè qua Zalo, Messenger nha!')}catch(e){hMsg('Mã phòng: '+N.c+' · Link: '+u)}}
  async function shareInv(){if(!N)return;try{await navigator.share({title:'Tỉ Thí Cầu Lông',text:'Vào tỉ thí cầu lông với mình nè! Mã phòng '+N.c,url:invURL()})}catch(e){}}
  const COLS=['#ff3e7f','#ff8a00','#6a4cff','#00b4d8','#1fae6b','#e63ec0','#0f9e8e','#e0a100'];
@@ -7236,8 +7247,8 @@ ${coop&&N.host&&!inGame?`<div class="bm-ndiff" role="group" aria-label="Độ kh
   roomUI();
  }
  if(emoE)emoE.addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(b)sendEmo(+b.dataset.e)});
- /* link mời: ?phong=MÃ#fun */
- (()=>{const q=new URLSearchParams(location.search).get('phong');if(q&&/^[A-HJ-NP-Z2-9]{4}$/i.test(q)){invite=q.toUpperCase();roomUI();setTimeout(()=>{openTab('net');roomUI();const ci=$('bmNCode');if(ci)ci.value=invite;hMsg('Bạn được mời vào phòng '+invite+'. Nhập tên rồi bấm Vào phòng nha!');if(page&&page.classList.contains('on'))hub.scrollIntoView({behavior:RM()?'auto':'smooth',block:'center'})},900)}})();
+ /* link mời: ?phong=MÃ#game (link cũ #fun cũng tự chuyển sang mục Game) */
+ (()=>{const q=new URLSearchParams(location.search).get('phong');if(q&&/^[A-HJ-NP-Z2-9]{4}$/i.test(q)){invite=q.toUpperCase();roomUI();if(page&&!page.classList.contains('on'))location.hash='#game';setTimeout(()=>{openTab('net');roomUI();const ci=$('bmNCode');if(ci)ci.value=invite;hMsg('Bạn được mời vào phòng '+invite+'. Nhập tên rồi bấm Vào phòng nha!');if(page&&page.classList.contains('on'))hub.scrollIntoView({behavior:RM()?'auto':'smooth',block:'center'})},900)}})();
  function nLook(){if(N)papi({a:'doi',c:N.c,i:N.i,k:N.k,lk:myLook()}).then(j=>{if(N&&j.r){N.r=j.r;N.v=j.r.v;roomSync()}}).catch(()=>{})}
  window.NMD_BM={get state(){return state},get score(){return score},get lives(){return lives},get hits(){return hits},get sh(){return sh},get en(){return en},get armed(){return armed},get plv(){return plv},get xp(){return xp},get dlv(){return dlv},get spN(){return spN},get stun(){return O.stun},get dEn(){return dEn},get dUlt(){return dUlt},get bans(){return bans.map(b=>b.t)},
   get mode(){return mode},get stI(){return stI},get pHP(){return pHP},get pMax(){return pMax},get oHP(){return oHP},get rage(){return rage},get fin(){return fin},get frz(){return O.frz},get save(){return JSON.parse(JSON.stringify(sv))},get st(){return Object.assign({},stC)},get mv(){return curMv().k},
@@ -7551,7 +7562,7 @@ ${coop&&N.host&&!inGame?`<div class="bm-ndiff" role="group" aria-label="Độ kh
  {c:'hn',q:'Ăn gì mà ai cũng sợ?',a:['Ăn đòn','Ăn kem','Ăn sáng','Ăn vặt'],x:'Ăn đòn thì chẳng ai muốn ăn đâu 😆'},
  {c:'hn',q:'Trái gì không bao giờ ăn được?',a:['Trái đất','Trái chuối','Trái cam','Trái ổi'],x:'Mình đang sống trên trái đất chứ đâu có ăn nó.'}
  ];
- const sec=document.getElementById('quiz'),page=document.getElementById('p-fun'),modes=document.getElementById('qzModes');
+ const sec=document.getElementById('quiz'),page=document.getElementById('p-game'),modes=document.getElementById('qzModes');
  const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches,pick=a=>a[Math.random()*a.length|0];
  const CAT={dg:['🏮 Đố dân gian','#ff8a00'],hn:['🤯 Hack não','#ff3e7f']},N=10,T=20;
  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -7985,15 +7996,15 @@ ${coop&&N.host&&!inGame?`<div class="bm-ndiff" role="group" aria-label="Độ kh
 })();
 
 /* Góc giải trí: thanh lối tắt + hàng chip cuộn ngang */
-(function(){const nav=document.querySelector('.fn-nav');if(!nav)return;const RMq=matchMedia('(prefers-reduced-motion: reduce)');
- nav.addEventListener('click',e=>{const a=e.target.closest('a[data-go]');if(!a)return;e.preventDefault();const el=document.getElementById(a.dataset.go);if(!el)return;el.scrollIntoView({block:'start',behavior:RMq.matches?'auto':'smooth'});
+(function(){const navs=[...document.querySelectorAll('.fn-nav')];if(!navs.length)return;const RMq=matchMedia('(prefers-reduced-motion: reduce)');
+ navs.forEach(nav=>nav.addEventListener('click',e=>{const a=e.target.closest('a[data-go]');if(!a)return;e.preventDefault();const el=document.getElementById(a.dataset.go);if(!el)return;el.scrollIntoView({block:'start',behavior:RMq.matches?'auto':'smooth'});
   /* bảng/khung phía trên có thể đổi cao khi đang cuộn: chỉnh lại cho đúng chỗ */
-  const fix=()=>{const m=parseFloat(getComputedStyle(el).scrollMarginTop)||0,t=el.getBoundingClientRect().top;if(Math.abs(t-m)>6)scrollBy(0,t-m)};[750,1400].forEach(d=>setTimeout(fix,d))});
- const rows=[nav,...document.querySelectorAll('#p-fun .ew-row>.ew-chips,#qzModes,#xmIdeas')];
+  const fix=()=>{const m=parseFloat(getComputedStyle(el).scrollMarginTop)||0,t=el.getBoundingClientRect().top;if(Math.abs(t-m)>6)scrollBy(0,t-m)};[750,1400].forEach(d=>setTimeout(fix,d))}));
+ const rows=[...navs,...document.querySelectorAll('#p-fun .ew-row>.ew-chips,#qzModes,#xmIdeas')];
  const chk=r=>{const ov=r.scrollWidth>r.clientWidth+2;r.classList.toggle('sx-ov',ov);r.classList.toggle('sx-end',!ov||r.scrollLeft+r.clientWidth>=r.scrollWidth-4);r.classList.toggle('sx-start',r.scrollLeft<=4)};
  const ctr=(r,sm)=>{const b=r.querySelector('[aria-pressed="true"]');if(!b||!r.classList.contains('sx-ov'))return;const rr=r.getBoundingClientRect(),br=b.getBoundingClientRect();r.scrollTo({left:Math.max(0,r.scrollLeft+br.left-rr.left-(rr.width-br.width)/2),behavior:sm&&!RMq.matches?'smooth':'auto'})};
- rows.forEach(r=>{r.classList.add('sx');r.addEventListener('scroll',()=>chk(r),{passive:true});if(r!==nav&&r.id!=='xmIdeas')r.addEventListener('click',()=>setTimeout(()=>ctr(r,1),0))});
- const all=()=>rows.forEach(r=>{chk(r);if(r.clientWidth&&!r.dataset.c&&r!==nav&&r.id!=='xmIdeas'){r.dataset.c=1;ctr(r);chk(r)}});addEventListener('resize',all);addEventListener('hashchange',()=>setTimeout(all,80));
+ rows.forEach(r=>{r.classList.add('sx');r.addEventListener('scroll',()=>chk(r),{passive:true});if(!navs.includes(r)&&r.id!=='xmIdeas')r.addEventListener('click',()=>setTimeout(()=>ctr(r,1),0))});
+ const all=()=>rows.forEach(r=>{chk(r);if(r.clientWidth&&!r.dataset.c&&!navs.includes(r)&&r.id!=='xmIdeas'){r.dataset.c=1;ctr(r);chk(r)}});addEventListener('resize',all);addEventListener('hashchange',()=>setTimeout(all,80));
  if('ResizeObserver' in window){const ro=new ResizeObserver(all);rows.forEach(r=>ro.observe(r))}setTimeout(all,300)})();
 /* Hợp tác: số liệu chạy khi cuộn tới, nút "Xem mục Hợp tác" cuộn lại khi đã ở #hop-tac */
 (function(){const box=document.getElementById('hzStats');if(!box)return;
