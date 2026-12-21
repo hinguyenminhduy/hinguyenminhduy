@@ -3131,6 +3131,72 @@ a.card.chan:hover .mini *{animation-duration:.7s}
 @media (max-width:560px){.resbox{padding:10px 8px max(10px,env(safe-area-inset-bottom))}.rb-in{max-height:calc(100dvh - 20px);border-radius:18px}.rb-stage{height:196px}.rb-body{padding:14px 14px 16px}.rb-body h3{font-size:1.12rem}.rb-desc{font-size:.88rem}.rb-foot{padding:10px 12px;gap:10px}.rb-fic{width:36px;height:36px;font-size:1.1rem}.rb-foot small{display:none}.rb-badge{display:none}.rb-dl{padding:10px 14px;font-size:.85rem}}
 @media (max-width:380px){.rs{transform:scale(.9)}.rb-foot b{font-size:.84rem}}
 @media (prefers-reduced-motion:reduce){.rb-in,.rb-stage::before,.rb-stage *,.rb-list li,.rb-dl{animation:none!important}.rs .cy:first-child{opacity:1}.rs-photo .lut{clip-path:inset(0 0 0 50%)}.rs-photo .wipe{left:50%}}
+/* Tài nguyên: khung dựng video ngắn (fk) và mẫu thumbnail, bài đăng (ds) dùng ngay trên web */
+button.rb-dl{border:0;font-family:inherit;cursor:pointer}
+button.rb-dl:disabled{opacity:.7;cursor:progress}
+.fk-tabs,.ds-tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.fk-tabs::-webkit-scrollbar,.ds-tabs::-webkit-scrollbar{display:none}
+.fk-tab,.ds-tab{flex:none;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;transition:transform .15s,border-color .15s,background .15s,color .15s}
+.fk-tab:hover,.ds-tab:hover{transform:translateY(-2px);border-color:var(--tc,var(--c))}
+.fk-tab[aria-selected="true"],.ds-tab[aria-selected="true"]{background:var(--tc,var(--c));border-color:var(--tc,var(--c));color:#fff}
+.fk-tab small,.ds-tab small{font-family:var(--f-mono);font-size:.68rem;opacity:.8}
+.fk{display:grid;grid-template-columns:132px 1fr;gap:14px;align-items:start}
+.fk-ph{position:relative;width:132px;aspect-ratio:9/16;border-radius:22px;background:#141629;padding:6px;box-shadow:0 14px 30px rgba(0,0,0,.25)}
+.fk-scr{position:relative;height:100%;border-radius:17px;overflow:hidden;background:linear-gradient(165deg,var(--tc),#141629 92%);display:grid;place-items:center;isolation:isolate}
+.fk-scr::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(rgba(255,255,255,.2) 1px,transparent 1.5px) 0 0/12px 12px;animation:rbdots 14s linear infinite}
+.fk-emo{font-size:46px;line-height:1;margin-top:-30px;animation:fkbob 1.4s ease-in-out infinite}
+.fk-tm{position:absolute;left:7px;top:8px;right:7px;font-family:var(--f-mono);font-size:.6rem;font-weight:700;padding:2px 6px;border-radius:6px;background:rgba(0,0,0,.45);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fk-cap{position:absolute;left:8px;right:30px;bottom:26px;padding:5px 6px;border-radius:7px;background:#fff;color:#141629;font-weight:800;font-size:.64rem;line-height:1.3;text-align:center}
+.fk-cap.pop{animation:fkpop .4s cubic-bezier(.3,1.6,.5,1)}
+.fk-side{position:absolute;right:5px;bottom:62px;display:grid;gap:6px}
+.fk-side i{font-style:normal;font-size:11px;width:21px;height:21px;display:grid;place-items:center;border-radius:50%;background:rgba(0,0,0,.35)}
+.fk-side i:first-child{animation:fkheart 1.2s ease-in-out infinite}
+.fk-use{margin:0 0 8px;font-size:.84rem;line-height:1.5}
+.fk-meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.fk-meta span{font-size:.72rem;font-weight:600;padding:4px 9px;border-radius:8px;background:color-mix(in srgb,var(--tc) 12%,var(--chip));border:1px solid color-mix(in srgb,var(--tc) 30%,transparent)}
+.fk-tl{position:relative;display:flex;height:34px;border-radius:10px;overflow:hidden;background:var(--chip);cursor:pointer}
+.fk-seg{flex:none;display:grid;place-items:center;padding:0 3px;font-size:.64rem;font-weight:800;color:#fff;border-right:2px solid var(--surface);white-space:nowrap;overflow:hidden;transition:filter .2s,box-shadow .2s}
+.fk-seg:last-of-type{border-right:0}
+.fk-seg.on{filter:brightness(1.2) saturate(1.2);box-shadow:inset 0 -4px 0 #fff}
+.fk-head{position:absolute;top:0;bottom:0;left:0;width:3px;background:#fff;box-shadow:0 0 0 1.5px #141629;pointer-events:none}
+.fk-scale{display:flex;justify-content:space-between;margin-top:4px;font-family:var(--f-mono);font-size:.66rem;color:var(--muted)}
+.fk-acts,.ds-ph{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.fk-btn{position:relative;display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;transition:transform .15s,border-color .15s,color .15s}
+.fk-btn:hover{transform:translateY(-2px);border-color:var(--tc,var(--c))}
+.fk-btn.ok{border-color:#19b35a;color:#19b35a}
+.fk-beats{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.fk-beats li{display:grid;grid-template-columns:58px 1fr;gap:10px;padding:10px 12px;border-radius:14px;background:var(--surface);border:1.5px solid var(--line);font-size:.85rem;line-height:1.5;cursor:pointer;transition:border-color .2s,transform .2s,box-shadow .2s;animation:rbin .45s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--i)*60ms + .1s)}
+.fk-beats li.on{border-color:var(--tc);box-shadow:0 6px 18px color-mix(in srgb,var(--tc) 25%,transparent);transform:translateX(3px)}
+.fk-beats time{font-family:var(--f-mono);font-size:.72rem;font-weight:700;line-height:1.45;color:var(--tc);padding-top:2px}
+.fk-beats b{display:block;font-family:var(--f-display);font-size:.84rem}
+.fk-beats em{display:block;margin-top:4px;font-style:normal;font-size:.8rem;color:var(--muted)}
+@keyframes fkbob{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-8px) rotate(5deg)}}
+@keyframes fkpop{from{transform:scale(.6);opacity:0}}
+@keyframes fkheart{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+.ds{display:grid;gap:12px}
+.ds-cv{position:relative;border-radius:14px;overflow:hidden;background:repeating-conic-gradient(#e9ecf5 0 25%,#f7f8fc 0 50%) 0 0/18px 18px;box-shadow:0 12px 28px rgba(0,0,0,.18);border:1px solid var(--line)}
+.ds-cv canvas{display:block;width:100%;height:auto;max-height:380px;object-fit:contain;margin:0 auto}
+.ds-sz{position:absolute;right:8px;bottom:8px;font-family:var(--f-mono);font-size:.68rem;padding:3px 8px;border-radius:7px;background:rgba(20,22,41,.75);color:#fff}
+.ds-cv.flash::after{content:"";position:absolute;inset:0;background:#fff;animation:dsflash .5s ease-out forwards;pointer-events:none}
+@keyframes dsflash{from{opacity:.6}to{opacity:0}}
+.ds-f{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ds-f label{display:grid;gap:4px;font-size:.76rem;font-weight:700;color:var(--muted)}
+.ds-f label.full{grid-column:1/-1}
+.ds-f input,.ds-f textarea{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:16px;font-weight:600}
+.ds-f textarea{resize:vertical;min-height:64px;line-height:1.4}
+.ds-f input:focus,.ds-f textarea:focus{outline:none;border-color:var(--c)}
+.ds-row{display:grid;gap:6px}
+.ds-lb{font-size:.76rem;font-weight:700;color:var(--muted)}
+.ds-pal{display:flex;gap:10px;flex-wrap:wrap}
+.ds-sw{width:38px;height:38px;padding:0;border-radius:50%;border:3px solid var(--surface);box-shadow:0 0 0 1.5px var(--line);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.ds-sw:hover{transform:scale(1.08)}
+.ds-sw[aria-pressed="true"]{box-shadow:0 0 0 2.5px var(--ink);transform:scale(1.12)}
+.ds-ph{margin-top:0}
+.ds-ph label{cursor:pointer}
+.ds-ph input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.ds-note{margin:0;font-size:.74rem;line-height:1.5;color:var(--muted)}
+@media (max-width:560px){.fk{grid-template-columns:100px 1fr;gap:10px}.fk-ph{width:100px;border-radius:18px;padding:5px}.fk-scr{border-radius:14px}.fk-emo{font-size:34px}.fk-cap{font-size:.56rem;bottom:20px;right:26px;padding:4px}.fk-side{bottom:52px}.fk-side i{width:18px;height:18px;font-size:9px}.fk-seg{font-size:.56rem}.fk-beats li{grid-template-columns:50px 1fr;padding:9px 10px}.fk-btn{padding:7px 11px;font-size:.76rem}.ds-cv canvas{max-height:300px}}
+@media (prefers-reduced-motion:reduce){.fk-emo,.fk-side i,.fk-cap.pop,.fk-beats li,.fk-scr::before,.ds-cv.flash::after{animation:none!important}}
 
 /* Checklist làm nghề trong hộp chi tiết */
 .cl-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
@@ -4103,15 +4169,15 @@ a.card.chan:hover .mini *{animation-duration:.7s}
         <div class="res-body"><span class="res-cat">Thiết kế · Hiệu ứng chữ</span><h3>60 Text Effect PSD và AI</h3><p>60 mẫu hiệu ứng chữ dựng sẵn cho Photoshop và Illustrator. Gõ chữ của bạn vào là có ngay tiêu đề đẹp cho thumbnail, poster, ảnh bìa. Có kèm danh sách font cần cài.</p>
         <div class="res-foot"><span class="fmt">PSD · AI</span><button class="dl res-open" type="button">Xem chi tiết →</button></div></div>
       </article>
-      <article class="res" data-cat="film" data-res="film">
+      <article class="res ready" data-cat="film" data-res="film">
         <span class="sa sa-film" aria-hidden="true"><i class="clip c1"></i><i class="clip c2"></i><i class="clip c3"></i><i class="ph"></i></span>
-        <div class="res-body"><span class="res-cat">Dựng phim</span><h3>Template dựng video ngắn</h3><p>Khung dựng sẵn cho TikTok, Reels, Shorts.</p>
-        <div class="res-foot"><span class="fmt">CapCut · Premiere</span><button class="soon res-open" type="button">Sắp có · Xem trước</button></div></div>
+        <div class="res-body"><span class="res-cat">Dựng phim</span><h3>Template dựng video ngắn</h3><p>6 khung dựng TikTok, Reels, Shorts chia theo từng giây: quay gì, chữ gì, chuyển cảnh chỗ nào. Kèm khung an toàn 9:16 để chữ không bị nút che.</p>
+        <div class="res-foot"><span class="fmt">9:16 · CapCut · Premiere</span><button class="dl res-open" type="button">Mở khung dựng →</button></div></div>
       </article>
-      <article class="res" data-cat="design" data-res="design">
+      <article class="res ready" data-cat="design" data-res="design">
         <span class="sa sa-design" aria-hidden="true"><i class="stroke"></i><b>🖌️</b></span>
-        <div class="res-body"><span class="res-cat">Thiết kế</span><h3>Template thumbnail và bài đăng</h3><p>File thiết kế sửa nhanh cho kênh của bạn.</p>
-        <div class="res-foot"><span class="fmt">Canva · PSD</span><button class="soon res-open" type="button">Sắp có · Xem trước</button></div></div>
+        <div class="res-body"><span class="res-cat">Thiết kế</span><h3>Template thumbnail và bài đăng</h3><p>6 mẫu thumbnail YouTube, bài đăng vuông, dọc và ảnh bìa fanpage. Gõ chữ, chọn màu, thêm ảnh rồi tải PNG ngay trên web.</p>
+        <div class="res-foot"><span class="fmt">PNG · 16:9 · 1:1 · 4:5</span><button class="dl res-open" type="button">Thiết kế ngay →</button></div></div>
       </article>
       <article class="res ready" data-cat="ai" id="res-ai" data-res="ai">
         <span class="sa sa-ai" aria-hidden="true"><b>🤖</b><i class="d"></i><i class="d d2"></i><i class="d d3"></i></span>
@@ -4124,7 +4190,7 @@ a.card.chan:hover .mini *{animation-duration:.7s}
         <div class="res-foot"><span class="fmt">4 checklist · PDF</span><button class="dl res-open" type="button">Xem checklist →</button></div></div>
       </article>
     </div>
-    <p class="lead" style="font-size:.82rem;margin-top:12px">Bấm vào từng ô để xem bên trong có gì, cách dùng và nút tải. Tài nguyên tải qua Google Drive, ô "Sắp có" sẽ mở tải khi có file.</p>
+    <p class="lead" style="font-size:.82rem;margin-top:12px">Bấm vào từng ô để xem bên trong có gì, cách dùng và nút tải. Tài nguyên tải qua Google Drive; khung dựng và mẫu thiết kế thì dùng ngay trên web rồi tải ảnh PNG về máy.</p>
   </section>
 
   <section class="aff" id="do-dung">
@@ -8024,14 +8090,18 @@ ${coop&&N.host&&!inGame?`<div class="bm-ndiff" role="group" aria-label="Độ kh
    st:['Xem ảnh xem trước, chọn mẫu ưng ý rồi tải file PSD hoặc AI.','Cài font theo danh sách trong Fonts.txt để chữ hiện đúng.','Photoshop: nhấp đúp lớp chữ (thường là Smart Object), gõ chữ của bạn, lưu lại là xong.'],
    tip:'Chữ trên thumbnail chỉ nên 2 đến 4 chữ. Ít chữ, chữ to, hiệu ứng đậm là nhìn từ xa vẫn đọc được.',
    href:D+'1VjJuX1wHLwhSFs1bVD0TeXYb5T6J2Fz6?usp=sharing'},
-  film:{e:'🎬',c:'#00a6a6',g:'linear-gradient(135deg,#00b4d8,#19d36b 60%,#ffd23f)',cat:'Dựng phim',t:'Template dựng video ngắn',soon:1,
-   d:'Khung dựng sẵn cho TikTok, Reels, Shorts: chỗ đặt clip, chữ, nhạc đã canh nhịp. Bạn chỉ cần thay clip của mình vào.',
-   f:['CapCut','Premiere','9:16'],
-   h:'Dự kiến có',it:[['📱','Khung dọc 9:16 cho TikTok, Reels, Shorts'],['🔤','Chữ tiêu đề, phụ đề chuyển động'],['🎵','Chuyển cảnh canh theo nhịp nhạc'],['🧩','Mẫu cho vlog, review, video hài']]},
-  design:{e:'🖌️',c:'#ff6f61',g:'linear-gradient(135deg,#ff3e7f,#ff8a3d 55%,#ffd23f)',cat:'Thiết kế',t:'Template thumbnail và bài đăng',soon:1,
-   d:'File thiết kế sửa nhanh cho kênh của bạn: thumbnail YouTube, ảnh bìa, bài đăng Facebook, Instagram. Đổi ảnh, đổi chữ là xong.',
-   f:['Canva','PSD'],
-   h:'Dự kiến có',it:[['▶️','Thumbnail YouTube khung 16:9'],['📸','Bài đăng vuông và dọc cho Facebook, Instagram'],['🪧','Ảnh bìa kênh, fanpage'],['🎨','Bộ màu và font đồng bộ cho cả kênh']]},
+  film:{e:'🎬',c:'#00a6a6',g:'linear-gradient(135deg,#00b4d8,#19d36b 60%,#ffd23f)',cat:'Dựng phim',t:'Template dựng video ngắn',tool:'film',
+   d:'6 khung dựng cho TikTok, Reels, Shorts: giây nào quay gì, chữ gì hiện lên, chỗ nào chuyển cảnh. Chọn khung, xem chạy thử, chép về rồi dựng theo trên CapCut hay Premiere.',
+   f:['9:16','6 khung','CapCut','Premiere','PNG khung an toàn'],
+   h:'Chọn khung dựng',
+   st:['Chọn khung hợp với video, bấm Chép khung này rồi dán vào ghi chú điện thoại.','Quay đủ cảnh cho từng đoạn, đặt clip vào timeline đúng mốc giây.','Tải khung an toàn, đặt lên lớp trên cùng để canh chữ và mặt. Xuất video thì ẩn lớp đó đi.'],
+   tip:'3 giây đầu quyết định người ta lướt qua hay ở lại. Dựng xong, xem riêng 3 giây đầu: chưa thấy tò mò thì sửa hook trước khi sửa phần còn lại.'},
+  design:{e:'🖌️',c:'#ff6f61',g:'linear-gradient(135deg,#ff3e7f,#ff8a3d 55%,#ffd23f)',cat:'Thiết kế',t:'Template thumbnail và bài đăng',tool:'design',
+   d:'6 mẫu sửa ngay trên web: thumbnail YouTube, bài đăng vuông và dọc cho Facebook, Instagram, ảnh bìa fanpage. Gõ chữ, chọn bộ màu, thêm ảnh của bạn rồi tải PNG đúng kích thước.',
+   f:['PNG','16:9','1:1','4:5','Ảnh bìa','Không cần cài app'],
+   h:'Thiết kế ngay',
+   st:['Chọn mẫu, gõ chữ chính thật ngắn, chọn bộ màu hợp với kênh.','Thêm ảnh của bạn. Thumbnail có mặt người phản ứng rõ thường dễ được bấm hơn.','Bấm Tải PNG, đăng luôn hoặc mở trong Canva, CapCut để chỉnh thêm.'],
+   tip:'Thumbnail hiện rất nhỏ trên điện thoại, nên chữ chỉ 2 đến 4 từ và một khuôn mặt to. Thu nhỏ ảnh xem trước mà vẫn đọc được là đạt.'},
   write:{e:'✍️',c:'#1fae6b',g:'linear-gradient(135deg,#1fae6b,#00b4d8 60%,#6a4cff)',cat:'Kinh nghiệm',t:'Checklist làm nghề',
    d:'43 việc cần nhớ khi quay, dựng, đăng video và làm việc với nhãn hàng. Tick ngay trên web (web tự nhớ trên máy của bạn) hoặc tải bản PDF in ra dán cạnh bàn.',
    f:['4 checklist','43 mục','Tick trên web','PDF 2 trang'],
@@ -8091,19 +8161,218 @@ ${coop&&N.host&&!inGame?`<div class="bm-ndiff" role="group" aria-label="Độ kh
  foot.addEventListener('click',async e=>{const a=e.target.closest('a[data-pdf]');if(!a||!rbDl)return;e.preventDefault();
   try{const res=await fetch(a.getAttribute('href'));if(!res.ok)throw 0;await rbDl.save({filename:a.dataset.pdf,data:await res.blob()})}
   catch(err){if(err&&(err.code==='declined'||err.code==='rate_limited'))return;window.open(a.href,'_blank','noopener')}});
+ /* ===== Khung dựng video ngắn (fk) và mẫu thiết kế (ds): dùng ngay trên web ===== */
+ const FK=[
+  {e:'🎯',n:'Hook, vấn đề, cách giải',L:30,c:'#ff3e7f',u:'Mẹo, hướng dẫn, chia sẻ kinh nghiệm.',cut:'Đổi cảnh 2 đến 3 giây',nh:'Nhạc nhẹ, beat rõ',b:[
+   [0,3,'Hook','Nhìn thẳng ống kính, nói một câu gây tò mò.','Bạn đang làm sai điều này?'],
+   [3,8,'Vấn đề','Quay cảnh lỗi hay gặp, cắt nhanh 1 đến 2 giây một cảnh.','Ai cũng từng bị vậy 😩'],
+   [8,22,'Cách giải','3 bước, mỗi bước một cảnh, đánh số to trên màn hình.','Bước 1 · Bước 2 · Bước 3'],
+   [22,27,'Kết quả','Đặt cảnh trước và sau cạnh nhau, chèn một tiếng “ting”.','Khác hẳn luôn ✨'],
+   [27,30,'Kêu gọi','Chỉ tay lên màn hình, nói thật ngắn.','Lưu lại để dùng nha 📌']]},
+  {e:'😂',n:'Tình huống hài',L:20,c:'#ff8a00',u:'Video hài, tiểu phẩm, meme đời thường.',cut:'Cắt sát thoại, không để khoảng lặng',nh:'Nhạc vui, SFX đúng câu chốt',b:[
+   [0,2,'Bối cảnh','Một câu chữ trên màn hình đặt tình huống, vào cảnh liền.','Khi bạn hứa đi ngủ sớm...'],
+   [2,9,'Dựng chuyện','Diễn tình huống, mỗi câu thoại một góc máy.','23:59 “thêm 1 video nữa thôi”'],
+   [9,14,'Leo thang','Mọi thứ tệ dần, cắt nhanh hơn, zoom vào mặt.','3 giờ sáng 💀'],
+   [14,17,'Cú twist','Cú lật bất ngờ, chèn SFX “bùm” hoặc dừng hình.','Báo thức reo ⏰'],
+   [17,20,'Phản ứng','Mặt đơ hoặc một clip meme, để người xem cười xong.','Tag đứa giống vậy 👇']]},
+  {e:'🏆',n:'Top 3',L:25,c:'#6a4cff',u:'Review, gợi ý, xếp hạng, so sánh.',cut:'Mỗi mục một đoạn, chuyển cảnh bằng “whoosh”',nh:'Nhạc dồn dần tới số 1',b:[
+   [0,3,'Hook','Hiện cả 3 món thật nhanh, nói số 1 sẽ bất ngờ.','Top 3 ... số 1 bất ngờ lắm'],
+   [3,9,'Số 3','Cận cảnh, một câu lý do chính.','#3'],
+   [9,15,'Số 2','Góc khác số 3 để không nhàm.','#2'],
+   [15,22,'Số 1','Dài nhất, quay đẹp nhất, chậm lại một nhịp.','#1 👑'],
+   [22,25,'Hỏi lại','Hỏi người xem chọn số mấy.','Bạn chọn số mấy? 💬']]},
+  {e:'✨',n:'Trước và sau',L:15,c:'#00a6a6',u:'Chỉnh màu, dọn phòng, biến hình, làm đẹp.',cut:'Chuyển đúng 1 phách nhạc',nh:'Nhạc có cú drop',b:[
+   [0,2,'Trước','Cảnh gốc, chưa chỉnh gì, để hơi tối.','Trước 😐'],
+   [2,4,'Chuyển cảnh','Búng tay, che máy hoặc xoay người, cắt đúng phách.','3, 2, 1...'],
+   [4,11,'Sau','Kết quả, quay chậm và lia máy từ từ.','Sau 🤩'],
+   [11,15,'Bí quyết','Nói gọn cách làm hoặc hẹn phần hướng dẫn.','Muốn biết cách làm không?']]},
+  {e:'📍',n:'Vlog một ngày',L:45,c:'#19b35a',u:'Vlog, một ngày đi làm, đi chơi, đi tập.',cut:'Đầu nhanh 1 giây một cảnh, cuối chậm lại',nh:'Nhạc chill, tiếng thật xen vào',b:[
+   [0,3,'Hook','Lấy khoảnh khắc hay nhất của ngày đặt lên đầu.','Hôm nay hơi lạ nha...'],
+   [3,12,'Buổi sáng','Chuỗi cảnh 1 giây: thức dậy, cà phê, ra đường.','6:30 sáng ☀️'],
+   [12,28,'Việc chính','Đi làm, đánh cầu, gặp bạn: quay vài góc, có tiếng thật.','Việc chính hôm nay'],
+   [28,40,'Lắng lại','Cảnh chậm, nói một suy nghĩ thật lòng.','Điều mình học được hôm nay'],
+   [40,45,'Kết','Cảnh tắt đèn hoặc vẫy tay, hẹn tập sau.','Mai gặp lại nha 👋']]},
+  {e:'🛍️',n:'Review nhanh',L:30,c:'#e0a200',u:'Review đồ, quán ăn, app, dịch vụ.',cut:'Đổi cảnh 2 giây, cận cảnh nhiều',nh:'Nhạc vui nền thấp, giọng rõ',b:[
+   [0,3,'Kết luận trước','Nói luôn đáng hay không đáng, kèm giá.','Đáng tiền không?'],
+   [3,10,'Mở hộp','Cận cảnh tay mở hộp, từng chi tiết.','Mở hộp nè 📦'],
+   [10,20,'Điểm cộng, trừ','2 điểm thích, 1 điểm chưa thích, mỗi ý một cảnh.','👍 ... 👍 ... 👎 ...'],
+   [20,26,'Dùng thật','Quay cảnh dùng ngoài đời, không chỉ trên bàn.','Dùng thật 3 ngày'],
+   [26,30,'Chấm điểm','Chấm trên thang 10, ai nên mua.','8/10 ⭐']]}
+ ];
+ const FKC=[100,74,88,64,94,80];
+ const fmtS=s=>{s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+ let fkI=0,fkP=0,fkPrev=0,fkPlay=true,fkLast=-1,fkRaf=0;
+ function fkHTML(){return `<div class="fk-tabs" role="tablist" aria-label="Chọn khung dựng">${FK.map((f,j)=>`<button class="fk-tab" type="button" role="tab" aria-selected="${j===fkI}" data-fk="${j}" style="--tc:${f.c}"><span aria-hidden="true">${f.e}</span>${esc(f.n)}<small>${f.L}s</small></button>`).join('')}</div><div class="fk-wrap"></div>`}
+ function fkPanel(){const f=FK[fkI],w=body.querySelector('.fk-wrap');if(!w)return;
+  w.style.setProperty('--tc',f.c);
+  w.innerHTML=`<div class="fk">
+   <div class="fk-ph" aria-hidden="true"><div class="fk-scr"><span class="fk-tm">0:00</span><b class="fk-emo">${f.e}</b><span class="fk-side"><i>❤️</i><i>💬</i><i>↗️</i></span><span class="fk-cap"></span></div></div>
+   <div><p class="fk-use"><b>Hợp với:</b> ${esc(f.u)}</p>
+    <div class="fk-meta"><span>⏱️ ${f.L} giây · 9:16</span><span>✂️ ${esc(f.cut)}</span><span>🎵 ${esc(f.nh)}</span></div>
+    <div class="fk-tl" title="Bấm vào một đoạn để nhảy tới">${f.b.map((x,j)=>`<span class="fk-seg" data-j="${j}" style="width:${((x[1]-x[0])/f.L*100).toFixed(3)}%;background:color-mix(in srgb,${f.c} ${FKC[j%6]}%,#141629)">${esc(x[2])}</span>`).join('')}<i class="fk-head"></i></div>
+    <div class="fk-scale" aria-hidden="true"><span>0:00</span><span>${fmtS(f.L/2)}</span><span>${fmtS(f.L)}</span></div>
+    <div class="fk-acts"><button class="fk-btn" type="button" data-fk-play>⏸ Dừng xem thử</button><button class="fk-btn" type="button" data-fk-copy>📋 Chép khung này</button></div></div></div>
+   <ol class="fk-beats">${f.b.map((x,j)=>`<li style="--i:${j}" data-j="${j}"><time>${fmtS(x[0])}<br>${fmtS(x[1])}</time><div><b>${esc(x[2])}</b>${esc(x[3])}<em>Chữ trên màn hình: “${esc(x[4])}”</em></div></li>`).join('')}</ol>`;
+  fkP=0;fkPrev=0;fkLast=-1;fkPlay=true;if(!fkRaf)fkRaf=requestAnimationFrame(fkTick)}
+ function fkTick(now){fkRaf=0;const w=body.querySelector('.fk');if(!w||box.hidden||cur!=='film')return;
+  const f=FK[fkI],dur=Math.max(7,f.L/3)*1000;
+  if(fkPlay&&fkPrev)fkP=(fkP+Math.min(100,now-fkPrev)/dur)%1;fkPrev=now;
+  const t=fkP*f.L;let j=f.b.findIndex(x=>t>=x[0]&&t<x[1]);if(j<0)j=f.b.length-1;
+  const hd=w.querySelector('.fk-head'),tm=w.querySelector('.fk-tm');
+  if(hd)hd.style.left=`calc(${(fkP*100).toFixed(2)}% - 1.5px)`;if(tm)tm.textContent=fmtS(t)+' · '+f.b[j][2];
+  if(j!==fkLast){fkLast=j;const cap=w.querySelector('.fk-cap');if(cap){cap.textContent=f.b[j][4];cap.classList.remove('pop');void cap.offsetWidth;cap.classList.add('pop')}
+   w.querySelectorAll('.fk-seg').forEach(s=>s.classList.toggle('on',+s.dataset.j===j));
+   body.querySelectorAll('.fk-beats li').forEach(s=>s.classList.toggle('on',+s.dataset.j===j))}
+  fkRaf=requestAnimationFrame(fkTick)}
+ const fkText=f=>`KHUNG DỰNG: ${f.n} (${f.L} giây, video dọc 9:16)\nHợp với: ${f.u}\nNhịp: ${f.cut}. Nhạc: ${f.nh}.\n\n`+f.b.map(x=>`${fmtS(x[0])} - ${fmtS(x[1])} | ${x[2]}\n   Quay: ${x[3]}\n   Chữ: ${x[4]}`).join('\n')+`\n\nKhung dựng từ NMD · Nguyễn Minh Duy`;
+ async function copyTxt(s){try{await navigator.clipboard.writeText(s);return true}catch(e){try{const ta=document.createElement('textarea');ta.value=s;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,s.length);const ok=document.execCommand('copy');ta.remove();return ok}catch(e2){return false}}}
+ /* vẽ chung */
+ const FD='"Unbounded","Be Vietnam Pro",system-ui,-apple-system,sans-serif',FB='"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif',FE='"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+ const fD=z=>`800 ${z}px ${FD}`,fB=z=>`700 ${z}px ${FB}`;
+ function rr(x,X,Y,W,H,R){R=Math.min(R,W/2,H/2);x.beginPath();x.moveTo(X+R,Y);x.arcTo(X+W,Y,X+W,Y+H,R);x.arcTo(X+W,Y+H,X,Y+H,R);x.arcTo(X,Y+H,X,Y,R);x.arcTo(X,Y,X+W,Y,R);x.closePath()}
+ function wrapL(x,s,maxW){const ws=String(s).trim().split(/\s+/).filter(Boolean),L=[];let line='';
+  ws.forEach(w=>{const tt=line?line+' '+w:w;if(!line||x.measureText(tt).width<=maxW)line=tt;else{L.push(line);line=w}});if(line)L.push(line);return L.length?L:['']}
+ function fit(x,s,font,maxW,maxH,big,small,lh){for(let z=big;z>=small;z-=4){x.font=font(z);const L=wrapL(x,s,maxW);if(L.length*z*lh<=maxH&&L.every(l=>x.measureText(l).width<=maxW))return{z,L}}x.font=font(small);return{z:small,L:wrapL(x,s,maxW)}}
+ function txt(x,L,X,top,z,lh,o){x.save();x.font=o.font;x.textAlign=o.align||'center';x.textBaseline='middle';x.lineJoin='round';x.miterLimit=2;
+  L.forEach((l,j)=>{const y=top+z*lh*(j+.5);
+   if(o.shadow){x.fillStyle=o.shadow;x.strokeStyle=o.shadow;x.lineWidth=o.sw||0;if(o.sw)x.strokeText(l,X+z*.07,y+z*.09);x.fillText(l,X+z*.07,y+z*.09)}
+   if(o.stroke){x.strokeStyle=o.stroke;x.lineWidth=o.sw;x.strokeText(l,X,y)}
+   x.fillStyle=o.fill;x.fillText(l,X,y)});x.restore()}
+ function bgG(x,W,H,P){const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,P.a);g.addColorStop(1,P.b);x.fillStyle=g;x.fillRect(0,0,W,H)}
+ function rays(x,cx,cy,R,n,col){x.save();x.fillStyle=col;for(let i=0;i<n;i++){const a=i/n*Math.PI*2,b=a+Math.PI/n;x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+Math.cos(a)*R,cy+Math.sin(a)*R);x.lineTo(cx+Math.cos(b)*R,cy+Math.sin(b)*R);x.closePath();x.fill()}x.restore()}
+ function dots(x,W,H,col,st){x.save();x.fillStyle=col;for(let yy=st/2;yy<H;yy+=st)for(let xx=st/2;xx<W;xx+=st){x.beginPath();x.arc(xx,yy,st*.08,0,7);x.fill()}x.restore()}
+ function cover(x,im,X,Y,W,H){const s=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;x.drawImage(im,X+(W-w)/2,Y+(H-h)/2,w,h)}
+ function emo(x,s,cx,cy,z,a){x.save();if(a!=null)x.globalAlpha=a;x.font=`${z}px ${FE}`;x.textAlign='center';x.textBaseline='middle';x.fillText(s,cx,cy);x.restore()}
+ function chip(x,s,X,cy,z,maxW,bg,fg,align){s=String(s).trim();if(!s)return;x.save();let zz=z;x.font=fB(zz);while(zz>20&&x.measureText(s).width>maxW-zz*1.4){zz-=2;x.font=fB(zz)}
+  const tw=Math.min(x.measureText(s).width,maxW-zz*1.4),w=tw+zz*1.4,h=zz*1.75,L=align==='left'?X:X-w/2;
+  x.fillStyle='rgba(0,0,0,.22)';rr(x,L+6,cy-h/2+8,w,h,h/2);x.fill();x.fillStyle=bg;rr(x,L,cy-h/2,w,h,h/2);x.fill();
+  x.fillStyle=fg;x.textAlign='center';x.textBaseline='middle';x.fillText(s,L+w/2,cy+zz*.04,maxW-zz*1.4);x.restore()}
+ function arrow(x,X,Y,len,ang,fill,stroke){x.save();x.translate(X,Y);x.rotate(ang);const t=len*.16;x.beginPath();x.moveTo(0,-t/2);x.lineTo(len-t*1.6,-t/2);x.lineTo(len-t*1.6,-t*1.3);x.lineTo(len,0);x.lineTo(len-t*1.6,t*1.3);x.lineTo(len-t*1.6,t/2);x.lineTo(0,t/2);x.closePath();x.lineJoin='round';x.lineWidth=t*.5;x.strokeStyle=stroke;x.stroke();x.fillStyle=fill;x.fill();x.restore()}
+ /* mẫu thiết kế */
+ const DS_P=[{n:'Nắng',a:'#ffd23f',b:'#ff8a3d',h:'#ff3e7f',k:'#141629',w:'#ffffff'},{n:'Neon',a:'#141629',b:'#3b1d7a',h:'#00c8f0',k:'#0b0c1a',w:'#ffffff'},{n:'Kẹo ngọt',a:'#ffb8d6',b:'#b9a6ff',h:'#6a4cff',k:'#2a1d5a',w:'#ffffff'},{n:'Lá xanh',a:'#19d36b',b:'#00b4d8',h:'#ffd23f',k:'#06243a',w:'#ffffff'},{n:'Đỏ đen',a:'#1c1c1c',b:'#4a0c18',h:'#ff2d55',k:'#000000',w:'#ffffff'}];
+ const DS_T=[
+  {k:'phan-ung',n:'Thumbnail phản ứng',s:'16:9',w:1280,h:720,lt:'Chữ chính',ld:'Chữ phụ',li:'Biểu cảm',t:'KHÔNG THỂ TIN NỔI',d:'Thử 7 ngày và cái kết',i:'😱',ph:'Ảnh mặt bạn đang phản ứng'},
+  {k:'top',n:'Thumbnail Top',s:'16:9',w:1280,h:720,lt:'Tiêu đề',ld:'Chữ phụ',li:'Con số',t:'MẸO DỰNG PHIM',d:'Số 1 ít ai biết',i:'5',ph:'Ảnh nền'},
+  {k:'truoc-sau',n:'Trước và sau',s:'16:9',w:1280,h:720,lt:'Chữ bên trái',ld:'Chữ bên phải',li:'Biểu tượng',t:'TRƯỚC',d:'SAU',i:'✨',ph:'Ảnh (bên trái tự thành trắng đen)'},
+  {k:'trich-dan',n:'Bài đăng trích dẫn',s:'1:1',w:1080,h:1080,lt:'Câu trích dẫn',ld:'Tên người nói',li:'Biểu tượng',t:'Làm đều tay quan trọng hơn làm thật hoàn hảo.',d:'Tên của bạn',i:'💬',ph:'Ảnh đại diện',area:1},
+  {k:'thong-bao',n:'Bài đăng thông báo',s:'4:5',w:1080,h:1350,lt:'Tiêu đề',ld:'Chữ phụ',li:'Biểu tượng',t:'VIDEO MỚI ĐÃ LÊN SÓNG',d:'Tối nay 8 giờ, xem ngay trên kênh',i:'🎬',ph:'Ảnh minh hoạ'},
+  {k:'anh-bia',n:'Ảnh bìa fanpage',s:'Bìa',w:1640,h:624,lt:'Tên kênh',ld:'Khẩu hiệu',li:'Biểu tượng',t:'TÊN KÊNH CỦA BẠN',d:'Content · Dựng phim · Giải trí',i:'🎬',ph:'Ảnh nền'}
+ ];
+ let dsK=0,dsP=0,dsImg=null,dsV={},dsRq=0,dsFontOk=false;
+ try{const s=JSON.parse(localStorage.getItem('nmd-ds')||'{}');if(s&&typeof s==='object'){if(s.v&&typeof s.v==='object')dsV=s.v;dsK=+s.k||0;dsP=+s.p||0}}catch(e){}
+ if(!DS_T[dsK])dsK=0;if(!DS_P[dsP])dsP=0;
+ const dsSave=()=>{try{localStorage.setItem('nmd-ds',JSON.stringify({k:dsK,p:dsP,v:dsV}))}catch(e){}};
+ const dsT=()=>DS_T[dsK];
+ const dsVal=()=>{const T=dsT(),v=dsV[T.k]||{};return{t:v.t!=null?v.t:T.t,d:v.d!=null?v.d:T.d,i:v.i!=null?v.i:T.i}};
+ function dsFonts(){if(dsFontOk||!document.fonts||!document.fonts.load)return Promise.resolve();
+  return Promise.race([Promise.all([document.fonts.load('800 60px Unbounded','ẮỆ'),document.fonts.load('700 40px "Be Vietnam Pro"','ẮỆ')]),new Promise(r=>setTimeout(r,2500))]).then(()=>{dsFontOk=true},()=>{dsFontOk=true})}
+ const DRAW={
+  'phan-ung'(x,W,H,P,V,im){bgG(x,W,H,P);rays(x,W*.8,H*.5,1600,18,'rgba(255,255,255,.13)');dots(x,W,H,'rgba(0,0,0,.07)',40);
+   const PW=450,PH=570;x.save();x.translate(985,365);x.rotate(.045);x.fillStyle='rgba(0,0,0,.25)';rr(x,-PW/2-4,-PH/2+6,PW+36,PH+36,42);x.fill();
+   x.fillStyle=P.w;rr(x,-PW/2-16,-PH/2-16,PW+32,PH+32,42);x.fill();rr(x,-PW/2,-PH/2,PW,PH,30);x.save();x.clip();
+   if(im)cover(x,im,-PW/2,-PH/2,PW,PH);else{const g=x.createRadialGradient(0,-40,20,0,0,380);g.addColorStop(0,P.h);g.addColorStop(1,P.k);x.fillStyle=g;x.fillRect(-PW/2,-PH/2,PW,PH);emo(x,V.i,0,0,300)}
+   x.restore();x.restore();
+   const tt=fit(x,V.t,fD,640,430,150,44,1.08);txt(x,tt.L,60,80+(430-tt.L.length*tt.z*1.08)/2,tt.z,1.08,{font:fD(tt.z),align:'left',fill:P.w,stroke:P.k,sw:tt.z*.2,shadow:P.h});
+   arrow(x,560,560,190,-.42,P.h,P.k);chip(x,V.d,60,615,42,520,P.k,P.w,'left');emo(x,im?V.i:'🔥',1210,90,110)},
+  top(x,W,H,P,V,im){bgG(x,W,H,P);if(im){cover(x,im,0,0,W,H);x.fillStyle='rgba(0,0,0,.5)';x.fillRect(0,0,W,H)}dots(x,W,H,'rgba(255,255,255,.1)',40);
+   const cx=320,cy=370,R=245;rays(x,cx,cy,1200,16,'rgba(255,255,255,.12)');
+   x.fillStyle='rgba(0,0,0,.25)';x.beginPath();x.arc(cx+10,cy+16,R+18,0,7);x.fill();x.fillStyle=P.w;x.beginPath();x.arc(cx,cy,R+18,0,7);x.fill();x.fillStyle=P.h;x.beginPath();x.arc(cx,cy,R,0,7);x.fill();
+   txt(x,['TOP'],cx,cy-185,58,1,{font:fD(58),fill:P.w,stroke:P.k,sw:12});
+   const nn=fit(x,V.i,fD,330,250,260,70,1);txt(x,nn.L.slice(0,1),cx,cy+25-nn.z/2,nn.z,1,{font:fD(nn.z),fill:P.w,stroke:P.k,sw:nn.z*.12,shadow:P.k});
+   const tt=fit(x,V.t,fD,580,400,130,44,1.08);txt(x,tt.L,630,100+(400-tt.L.length*tt.z*1.08)/2,tt.z,1.08,{font:fD(tt.z),align:'left',fill:P.w,stroke:P.k,sw:tt.z*.2,shadow:P.h});
+   chip(x,V.d,630,590,42,600,P.w,P.k,'left')},
+  'truoc-sau'(x,W,H,P,V,im){const m=W/2;
+   x.save();x.beginPath();x.moveTo(0,0);x.lineTo(m+70,0);x.lineTo(m-70,H);x.lineTo(0,H);x.closePath();x.clip();
+   if(im){cover(x,im,0,0,W,H);x.globalCompositeOperation='saturation';x.fillStyle='#808080';x.fillRect(0,0,W,H);x.globalCompositeOperation='source-over';x.fillStyle='rgba(0,0,0,.28)';x.fillRect(0,0,W,H)}
+   else{const g=x.createLinearGradient(0,0,m,H);g.addColorStop(0,'#9aa0ad');g.addColorStop(1,'#4b5060');x.fillStyle=g;x.fillRect(0,0,W,H);emo(x,'😴',m/2-30,H/2+50,230,.85)}x.restore();
+   x.save();x.beginPath();x.moveTo(m+70,0);x.lineTo(W,0);x.lineTo(W,H);x.lineTo(m-70,H);x.closePath();x.clip();
+   if(im)cover(x,im,0,0,W,H);else{bgG(x,W,H,P);rays(x,W*.76,H*.58,1200,16,'rgba(255,255,255,.15)');emo(x,V.i,W*.76,H/2+50,230)}x.restore();
+   x.save();x.strokeStyle=P.w;x.lineWidth=16;x.beginPath();x.moveTo(m+70,-10);x.lineTo(m-70,H+10);x.stroke();x.restore();
+   const a=fit(x,V.t,fD,460,150,120,40,1.05);txt(x,a.L,m/2-20,40+(150-a.L.length*a.z*1.05)/2,a.z,1.05,{font:fD(a.z),fill:'#ffffff',stroke:'#141629',sw:a.z*.2});
+   const b=fit(x,V.d,fD,460,150,120,40,1.05);txt(x,b.L,W*.76+10,40+(150-b.L.length*b.z*1.05)/2,b.z,1.05,{font:fD(b.z),fill:P.w,stroke:P.k,sw:b.z*.2,shadow:P.h});
+   x.fillStyle='rgba(0,0,0,.25)';x.beginPath();x.arc(m+8,H/2+12,92,0,7);x.fill();x.fillStyle=P.h;x.beginPath();x.arc(m,H/2,92,0,7);x.fill();x.lineWidth=12;x.strokeStyle=P.w;x.stroke();
+   txt(x,['VS'],m,H/2-34,68,1,{font:fD(68),fill:P.w,stroke:P.k,sw:12})},
+  'trich-dan'(x,W,H,P,V,im){bgG(x,W,H,P);dots(x,W,H,'rgba(255,255,255,.2)',40);
+   x.fillStyle='rgba(0,0,0,.2)';rr(x,84,96,920,930,56);x.fill();x.fillStyle=P.w;rr(x,70,70,940,940,56);x.fill();
+   x.save();x.fillStyle=P.h;x.font=`800 300px ${FD}`;x.textAlign='left';x.textBaseline='top';x.globalAlpha=.9;x.fillText('“',120,60);x.restore();
+   const q=fit(x,V.t,fB,780,470,96,34,1.32);txt(x,q.L,540,300+(470-q.L.length*q.z*1.32)/2,q.z,1.32,{font:fB(q.z),fill:P.k});
+   x.fillStyle=P.h;rr(x,500,800,80,8,4);x.fill();
+   const ax=540,ay=880;x.fillStyle=P.h;x.beginPath();x.arc(ax,ay,52,0,7);x.fill();
+   if(im){x.save();x.beginPath();x.arc(ax,ay,46,0,7);x.clip();cover(x,im,ax-46,ay-46,92,92);x.restore()}else emo(x,V.i,ax,ay+3,52);
+   const n=String(V.d).trim();if(n){const z=n.length>24?32:40;txt(x,['— '+n],540,950,z,1,{font:fB(z),fill:P.h})}},
+  'thong-bao'(x,W,H,P,V,im){bgG(x,W,H,P);rays(x,W/2,430,1800,20,'rgba(255,255,255,.1)');dots(x,W,H,'rgba(0,0,0,.06)',44);
+   x.fillStyle='rgba(0,0,0,.25)';rr(x,104,104,892,652,52);x.fill();x.fillStyle=P.w;rr(x,80,80,920,660,52);x.fill();rr(x,100,100,880,620,40);x.save();x.clip();
+   if(im)cover(x,im,100,100,880,620);else{const g=x.createLinearGradient(100,100,980,720);g.addColorStop(0,P.h);g.addColorStop(1,P.k);x.fillStyle=g;x.fillRect(100,100,880,620);rays(x,540,410,900,16,'rgba(255,255,255,.1)');emo(x,V.i,540,415,280)}
+   x.restore();if(im)emo(x,V.i,950,110,120);
+   const tt=fit(x,V.t,fD,940,360,120,44,1.1);txt(x,tt.L,540,790+(360-tt.L.length*tt.z*1.1)/2,tt.z,1.1,{font:fD(tt.z),fill:P.w,stroke:P.k,sw:tt.z*.18,shadow:P.h});
+   chip(x,V.d,540,1235,46,940,P.k,P.w)},
+  'anh-bia'(x,W,H,P,V,im){bgG(x,W,H,P);if(im){cover(x,im,0,0,W,H);x.fillStyle='rgba(0,0,0,.45)';x.fillRect(0,0,W,H)}
+   rays(x,W/2,H/2,1800,24,'rgba(255,255,255,.08)');dots(x,W,H,'rgba(255,255,255,.12)',42);
+   [[120,110,-.3],[300,480,.25],[1500,130,.3],[1360,500,-.2],[80,330,.1],[1580,340,-.1]].forEach(([px,py,r])=>{x.save();x.translate(px,py);x.rotate(r);emo(x,V.i,0,0,120,.3);x.restore()});
+   const tt=fit(x,V.t,fD,1080,230,140,48,1.08);txt(x,tt.L,W/2,150+(230-tt.L.length*tt.z*1.08)/2,tt.z,1.08,{font:fD(tt.z),fill:P.w,stroke:P.k,sw:tt.z*.18,shadow:P.h});
+   chip(x,V.d,W/2,455,48,1000,P.w,P.k)}
+ };
+ function dsHTML(){return `<div class="ds-tabs" role="tablist" aria-label="Chọn mẫu thiết kế">${DS_T.map((T,j)=>`<button class="ds-tab" type="button" role="tab" aria-selected="${j===dsK}" data-ds="${j}"><small>${T.s}</small>${esc(T.n)}</button>`).join('')}</div><div class="ds-wrap"></div>`}
+ function dsPanel(){const T=dsT(),V=dsVal(),w=body.querySelector('.ds-wrap');if(!w)return;
+  w.innerHTML=`<div class="ds"><div class="ds-cv"><canvas width="${T.w}" height="${T.h}" role="img" aria-label="Xem trước ${esc(T.n)}"></canvas><span class="ds-sz">${T.w}×${T.h}</span></div>
+   <div class="ds-f"><label class="full">${esc(T.lt)}${T.area?`<textarea data-f="t" maxlength="160" rows="2">${esc(V.t)}</textarea>`:`<input type="text" data-f="t" maxlength="60" value="${esc(V.t)}">`}</label>
+    <label>${esc(T.ld)}<input type="text" data-f="d" maxlength="60" value="${esc(V.d)}"></label><label>${esc(T.li)}<input type="text" data-f="i" maxlength="8" value="${esc(V.i)}"></label></div>
+   <div class="ds-row"><span class="ds-lb">Bộ màu</span><div class="ds-pal">${DS_P.map((p,j)=>`<button class="ds-sw" type="button" data-p="${j}" aria-pressed="${j===dsP}" aria-label="Bộ màu ${esc(p.n)}" title="${esc(p.n)}" style="background:linear-gradient(135deg,${p.a} 0 50%,${p.h} 50% 100%)"></button>`).join('')}</div></div>
+   <div class="ds-row"><span class="ds-lb">${esc(T.ph)} (không bắt buộc)</span><div class="ds-ph"><label class="fk-btn">🖼️ ${dsImg?'Đổi ảnh':'Thêm ảnh của bạn'}<input type="file" accept="image/*" data-ds-file></label>${dsImg?'<button class="fk-btn" type="button" data-ds-noimg>✕ Bỏ ảnh</button>':''}<button class="fk-btn" type="button" data-ds-reset>↺ Về chữ mẫu</button></div></div>
+   <p class="ds-note">Ảnh chỉ nằm trên máy bạn, web không gửi đi đâu cả. Xong thì bấm Tải PNG ở thanh dưới cùng.</p></div>`;
+  const sz=foot.querySelector('[data-ds-sz]');if(sz)sz.textContent=`${T.n}, ${T.w}×${T.h}, đúng cỡ để đăng.`;
+  dsDraw();dsFonts().then(()=>{if(cur==='design')dsDraw()})}
+ function dsDraw(flash){const cv=body.querySelector('.ds-cv canvas');if(!cv)return null;const T=dsT(),x=cv.getContext('2d');
+  x.clearRect(0,0,T.w,T.h);try{DRAW[T.k](x,T.w,T.h,DS_P[dsP],dsVal(),dsImg)}catch(e){}
+  if(flash){const b=cv.parentNode;b.classList.remove('flash');void b.offsetWidth;b.classList.add('flash')}return cv}
+ const dsQ=()=>{if(!dsRq)dsRq=requestAnimationFrame(()=>{dsRq=0;dsDraw()})};
+ /* khung an toàn 9:16 cho TikTok, Reels, Shorts (ảnh PNG trong suốt) */
+ function fkSafe(){const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+  x.fillStyle='rgba(255,62,127,.3)';x.fillRect(0,0,W,200);x.fillRect(0,H-470,W,470);x.fillRect(W-150,620,150,H-470-620);
+  x.fillStyle='rgba(255,255,255,.55)';[820,960,1100,1240].forEach(y=>{x.beginPath();x.arc(W-75,y,40,0,7);x.fill()});
+  x.setLineDash([26,16]);x.lineWidth=6;x.strokeStyle='#19d36b';x.strokeRect(70,230,W-70-180,H-470-30-230);x.setLineDash([]);
+  x.strokeStyle='rgba(255,255,255,.85)';x.lineWidth=4;x.beginPath();x.moveTo(W/2-36,H/2);x.lineTo(W/2+36,H/2);x.moveTo(W/2,H/2-36);x.lineTo(W/2,H/2+36);x.stroke();
+  const lab=(s,cx,cy,bg,z)=>{x.save();x.font=fB(z||38);const w=x.measureText(s).width+48,h=(z||38)*1.8;x.fillStyle=bg;rr(x,cx-w/2,cy-h/2,w,h,h/2);x.fill();x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.fillText(s,cx,cy+2);x.restore()};
+  lab('Thanh trên: tên kênh, các tab',W/2,110,'rgba(20,22,41,.8)');lab('Chú thích, tên kênh, tên nhạc',W/2,H-300,'rgba(20,22,41,.8)');lab('Dễ bị che',W/2,H-200,'rgba(255,62,127,.9)',32);
+  lab('VÙNG AN TOÀN: đặt chữ và mặt ở đây',(70+W-180)/2,300,'rgba(25,179,90,.92)',36);
+  x.save();x.translate(W-75,1420);x.rotate(-Math.PI/2);x.font=fB(30);x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.fillText('Nút tim, bình luận',0,0);x.restore();
+  x.font=fB(26);x.fillStyle='rgba(255,255,255,.9)';x.textAlign='center';x.fillText('Khung an toàn 9:16 · 1080×1920 · NMD · Ẩn lớp này trước khi xuất video',W/2,H-40);return cv}
+ async function saveCanvas(cv,name){const blob=await new Promise(r=>{try{cv.toBlob(r,'image/png')}catch(e){r(null)}});if(!blob)return false;
+  if(rbDl){try{await rbDl.save({filename:name,data:blob});return true}catch(err){if(err&&(err.code==='declined'||err.code==='rate_limited'))return false}}
+  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.rel='noopener';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),8000);return true}
+ body.addEventListener('click',e=>{const r=R[cur];if(!r||!r.tool)return;
+  const ft=e.target.closest('.fk-tab');if(ft){fkI=+ft.dataset.fk;body.querySelectorAll('.fk-tab').forEach(b=>b.setAttribute('aria-selected',b===ft));fkPanel();return}
+  const sg=e.target.closest('.fk-seg,.fk-beats li');if(sg){const f=FK[fkI];fkP=(f.b[+sg.dataset.j][0]+.02)/f.L;fkLast=-1;return}
+  const tl=e.target.closest('.fk-tl');if(tl){const b=tl.getBoundingClientRect();fkP=Math.min(.999,Math.max(0,(e.clientX-b.left)/b.width));fkLast=-1;return}
+  const pl=e.target.closest('[data-fk-play]');if(pl){fkPlay=!fkPlay;pl.textContent=fkPlay?'⏸ Dừng xem thử':'▶ Chạy tiếp';return}
+  const cp=e.target.closest('[data-fk-copy]');if(cp){copyTxt(fkText(FK[fkI])).then(ok=>{cp.classList.toggle('ok',ok);cp.textContent=ok?'✅ Đã chép, dán vào ghi chú nha':'⚠️ Máy chưa cho chép';setTimeout(()=>{if(cp.isConnected){cp.classList.remove('ok');cp.textContent='📋 Chép khung này'}},2400)});return}
+  const dt=e.target.closest('.ds-tab');if(dt){dsK=+dt.dataset.ds;body.querySelectorAll('.ds-tab').forEach(b=>b.setAttribute('aria-selected',b===dt));dsSave();dsPanel();return}
+  const sw=e.target.closest('.ds-sw');if(sw){dsP=+sw.dataset.p;body.querySelectorAll('.ds-sw').forEach(b=>b.setAttribute('aria-pressed',b===sw));dsSave();dsDraw(true);return}
+  if(e.target.closest('[data-ds-noimg]')){dsImg=null;dsPanel();return}
+  if(e.target.closest('[data-ds-reset]')){delete dsV[dsT().k];dsSave();dsPanel()}});
+ body.addEventListener('input',e=>{const el=e.target.closest('.ds-f [data-f]');if(!el)return;const k=dsT().k;(dsV[k]=dsV[k]||{})[el.dataset.f]=el.value;dsSave();dsQ()});
+ body.addEventListener('change',e=>{const el=e.target.closest('[data-ds-file]');if(!el||!el.files||!el.files[0])return;const fr=new FileReader();
+  fr.onload=()=>{const im=new Image();im.onload=()=>{dsImg=im;dsPanel()};im.src=fr.result};fr.readAsDataURL(el.files[0])});
+ foot.addEventListener('click',async e=>{const b=e.target.closest('[data-tool-dl]');if(!b)return;e.preventDefault();const r=R[cur];if(!r||b.disabled)return;
+  const old=b.innerHTML;b.disabled=true;b.textContent='⏳ Đang tạo';let ok=false;
+  try{if(r.tool==='film')ok=await saveCanvas(fkSafe(),'Khung-an-toan-9x16-NMD.png');
+   else if(r.tool==='design'){await dsFonts();const cv=dsDraw(true),T=dsT();if(cv)ok=await saveCanvas(cv,`NMD-${T.k}-${T.w}x${T.h}.png`)}}catch(err){}
+  b.disabled=false;b.innerHTML=ok?'✅ Đã tải':old;if(ok)setTimeout(()=>{if(b.isConnected)b.innerHTML=old},2400)});
  function render(id){const r=R[id];cur=id;
   box.style.setProperty('--c',r.c);stage.style.setProperty('--g',r.g);
-  stage.innerHTML=`<span class="rb-badge${r.soon?' soon-b':''}">${r.soon?'⏳ Sắp có':'✅ Tải miễn phí'}</span>`+scene(id);
+  stage.innerHTML=`<span class="rb-badge${r.soon?' soon-b':''}">${r.soon?'⏳ Sắp có':r.tool?'✅ Dùng ngay, miễn phí':'✅ Tải miễn phí'}</span>`+scene(id);
   const more=ORDER.filter(k=>k!==id).map(k=>`<button type="button" data-go="${k}"><span aria-hidden="true">${R[k].e}</span>${esc(R[k].t)}</button>`).join('')+`<button type="button" data-go="ai"><span aria-hidden="true">🤖</span>Bộ câu lệnh AI làm content</button>`;
   body.innerHTML=`<span class="rb-cat">${esc(r.cat)}</span><h3 id="rb-t">${esc(r.t)}</h3><p class="rb-desc">${esc(r.d)}</p><div class="rb-chips">${r.f.map(v=>`<span>${esc(v)}</span>`).join('')}</div>
-   <h4 class="rb-h">${r.cl?'✅':'📂'} ${esc(r.h)}</h4>${r.cl?clHTML(r):`<ul class="rb-list">${r.it.map((v,i)=>`<li style="--i:${i}"><span aria-hidden="true">${v[0]}</span>${esc(v[1])}</li>`).join('')}</ul>`}
+   <h4 class="rb-h">${r.cl?'✅':'📂'} ${esc(r.h)}</h4>${r.cl?clHTML(r):r.tool==='film'?fkHTML():r.tool==='design'?dsHTML():`<ul class="rb-list">${r.it.map((v,i)=>`<li style="--i:${i}"><span aria-hidden="true">${v[0]}</span>${esc(v[1])}</li>`).join('')}</ul>`}
    ${r.st?`<h4 class="rb-h">🪄 Dùng sao cho nhanh</h4><ol class="rb-steps">${r.st.map((v,i)=>`<li><b>${i+1}</b>${esc(v)}</li>`).join('')}</ol>`:''}
    ${r.tip?`<div class="rb-tip"><b>💡 Mẹo nhỏ của Duy:</b> ${esc(r.tip)}</div>`:''}
    <h4 class="rb-h">✨ Xem thêm tài nguyên khác</h4><div class="rb-more">${more}</div>`;
   foot.innerHTML=r.soon?`<span class="rb-fic" aria-hidden="true">⏳</span><div><b>Đang chuẩn bị</b><small>Mình đang soạn file, xong là mở tải ngay tại đây.</small></div><span class="rb-wait">Sắp có</span>`
+   :r.tool==='film'?`<span class="rb-fic" aria-hidden="true">📐</span><div><b>Tải khung an toàn 9:16</b><small>PNG trong suốt 1080×1920, đặt lên trên cùng để chữ không bị nút che.</small></div><button class="rb-dl" type="button" data-tool-dl>⬇ Tải PNG</button>`
+   :r.tool==='design'?`<span class="rb-fic" aria-hidden="true">🖼️</span><div><b>Tải ảnh PNG về máy</b><small data-ds-sz></small></div><button class="rb-dl" type="button" data-tool-dl>⬇ Tải PNG</button>`
    :r.pdf?`<span class="rb-fic rb-pdf" aria-hidden="true">PDF</span><div><b>Tải bản PDF để in</b><small>2 trang A4, có ô tick và chỗ ghi tên video.</small></div><a class="rb-dl" href="${r.pdf}" data-pdf="${r.pdfName}"${window.top===window?` download="${r.pdfName}"`:''} target="_blank" rel="noopener">⬇ Tải PDF</a>`
    :`<span class="rb-fic" aria-hidden="true">📁</span><div><b>Tải trọn bộ trên Google Drive</b><small>Miễn phí. Mở thư mục, chọn file rồi bấm Tải xuống.</small></div><a class="rb-dl" href="${r.href}" target="_blank" rel="noopener">⬇ Tải về</a>`;
-  scroll.scrollTop=0;if(r.cl)clPanel(r);
+  scroll.scrollTop=0;if(r.cl)clPanel(r);if(r.tool==='film')fkPanel();if(r.tool==='design')dsPanel();
  }
  function open(id,from){if(!R[id])return;opener=from||document.activeElement;render(id);box.hidden=false;scroll.scrollTop=0;document.documentElement.style.overflow='hidden';setTimeout(()=>x.focus({preventScroll:true}),30)}
  function close(){if(box.hidden)return;scroll.scrollTop=0;box.hidden=true;stage.innerHTML='';document.documentElement.style.overflow='';if(opener&&opener.focus)opener.focus({preventScroll:true})}
