@@ -8182,7 +8182,7 @@ ${coop&&N.host&&!inGame?`<div class="bm-ndiff" role="group" aria-label="Độ kh
 (function(){
  if(window.NMD_PERF)return;
  const D=document,R=D.documentElement,CHEAP=new Set(['transform','opacity','offset','visibility','translate','scale','rotate','animation-timing-function','animation-composition']);
- const SELS=[],HEAVY=new Set();
+ const SELS=[],HEAVY=new Set(),driven=new Map();let raf=0,tmo=0,last=0,lastScan=0;
  function split(sel){const out=[];let d=0,q='',cur='';for(const ch of sel){if(q){cur+=ch;if(ch===q)q='';continue}
   if(ch==='"'||ch==="'"){q=ch;cur+=ch;continue}if(ch==='('||ch==='[')d++;else if(ch===')'||ch===']')d--;
   if(ch===','&&!d){out.push(cur.trim());cur='';continue}cur+=ch}if(cur.trim())out.push(cur.trim());return out}
@@ -8238,7 +8238,6 @@ ${coop&&N.host&&!inGame?`<div class="bm-ndiff" role="group" aria-label="Độ kh
  apply();
 
  /* 4) Hiệu ứng vẽ lại nặng chạy khoảng 30 khung mỗi giây thay vì 60, mắt gần như không thấy khác */
- const driven=new Map();let raf=0,tmo=0,last=0,lastScan=0;
  function canRun(){return !D.hidden&&!R.classList.contains('pz-lite')}
  function cssPaused(a){try{const el=a.effect.target,cs=getComputedStyle(el,a.effect.pseudoElement||null),names=cs.animationName.split(','),ps=cs.animationPlayState.split(',');
    const i=names.findIndex(n=>n.trim()===a.animationName);return (ps[i<0?0:i%ps.length]||'').trim()==='paused'}catch(e){return false}}
