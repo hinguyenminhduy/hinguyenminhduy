@@ -549,6 +549,29 @@ label{font-weight:600;font-size:.9rem;display:grid;gap:6px}
 input,select,textarea{font:inherit;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
 textarea{min-height:120px;resize:vertical}
 .ok{padding:12px;border-radius:12px;background:color-mix(in srgb,var(--cyan) 18%,transparent);font-size:.92rem}
+.ok.bad{background:color-mix(in srgb,#ff3e7f 15%,transparent)}
+.hp-trap{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none}
+.ht{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;gap:12px}
+.ht[hidden],.ht-lock[hidden]{display:none!important}
+.ht-h{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ht-h h3{margin:0;display:flex;align-items:center;gap:8px}
+.ht-badge{font-size:.72rem;font-weight:800;padding:3px 8px;border-radius:999px;background:#ff3e7f;color:#fff}
+.ht-badge[hidden]{display:none}
+.ht-note{margin:0;color:var(--muted);font-size:.85rem}
+.ht-lock{display:grid;gap:10px}
+.ht-list{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-height:560px;overflow:auto}
+.ht-it{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--bg);display:grid;gap:6px}
+.ht-it.new{border-color:#ff3e7f;box-shadow:0 0 0 2px color-mix(in srgb,#ff3e7f 18%,transparent)}
+.ht-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:.85rem}
+.ht-top b{font-size:.95rem}
+.ht-tp{padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--cyan) 18%,transparent);font-size:.75rem;font-weight:700}
+.ht-tm{color:var(--muted);margin-left:auto;font-size:.8rem}
+.ht-ct{font-size:.85rem;color:var(--muted);word-break:break-all;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.ht-ct a{color:var(--ink);font-weight:700}
+.ht-m{margin:0;white-space:pre-wrap;word-break:break-word;font-size:.92rem}
+.ht-x{justify-self:end;font:inherit;font-size:.78rem;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+.ht-x.sure{border-color:#ff3e7f;color:#ff3e7f;font-weight:700}
+.ht-empty{color:var(--muted);font-size:.9rem}
 
 footer{border-top:1px solid var(--line);padding-block:22px;color:var(--muted);font-size:.85rem}
 footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -5078,9 +5101,19 @@ Hãy viết kịch bản clip 30–45 giây gồm:
           <select id="f-topic"><option>Hợp tác content</option><option>Dựng phim, chỉnh ảnh, chỉnh nhạc</option><option>Thiết kế, viết nội dung</option><option>Develop, AI, kinh doanh số</option><option>Rủ đánh cầu lông</option><option>Chỉ muốn chào thôi</option></select>
         </label>
         <label for="f-msg">Lời nhắn<textarea id="f-msg" required placeholder="Kể sơ qua ý tưởng, thời gian, địa điểm..."></textarea></label>
+        <input id="f-web" class="hp-trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn solid" type="submit">Gửi lời nhắn</button>
         <div id="formmsg" hidden></div>
       </form>
+      <section class="ht" id="hopthu" hidden aria-label="Hộp thư lời nhắn">
+        <div class="ht-h"><h3>📬 Hộp thư <span class="ht-badge" id="htNew" hidden></span></h3><button class="copy" id="htReload" type="button">Tải lại</button></div>
+        <p class="ht-note" id="htNote">Chỉ mình bạn thấy hộp thư này. Người khác chỉ gửi được, không đọc được.</p>
+        <div class="ht-lock" id="htLock" hidden>
+          <label for="htKey">Mã hộp thư<input id="htKey" type="password" autocomplete="current-password"></label>
+          <button class="btn solid" id="htOpen" type="button">Mở hộp thư</button>
+        </div>
+        <ul class="ht-list" id="htList"></ul>
+      </section>
     </div>
   </div>
 </div>
@@ -5522,13 +5555,121 @@ document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{
  try{navigator.clipboard.writeText(el.textContent).then(done,sel)}catch(e){sel()}
 }));
 
-/* form */
-document.getElementById('form').addEventListener('submit',e=>{
- e.preventDefault();const m=document.getElementById('formmsg');
- const miss=['f-name','f-contact','f-msg'].filter(id=>!document.getElementById(id).value.trim());
- m.hidden=false;m.className='ok';
- m.textContent=miss.length?'Bạn điền giúp mình tên, cách liên hệ và lời nhắn nhé.':'Đây là bản xem thử nên lời nhắn chưa được gửi đi. Khi web chạy thật, form này sẽ chuyển thẳng tới email của Duy.';
-});
+/* form gửi lời nhắn + hộp thư riêng của chủ trang */
+(function(){
+ const $=id=>document.getElementById(id);
+ const f=$('form');if(!f)return;
+ const msg=$('formmsg'),btn=f.querySelector('button[type=submit]');
+ const ls={g:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},d:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+ const TOP=[...$('f-topic').options].map(o=>o.textContent);
+ const to=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(Object.assign(new Error('cham'),{code:'cham'})),ms))]);
+ let pid=ls.g('nmd-thu-p');
+ if(!pid||!/^[a-z0-9]{12,32}$/.test(pid)){pid=Date.now().toString(36);while(pid.length<20)pid+=Math.random().toString(36).slice(2);pid=pid.slice(0,24);ls.s('nmd-thu-p',pid)}
+ let mode='wait',db=null,uid=null;
+ const isArt=!!(window.claude&&typeof window.claude.use==='function');
+ const ready=(async()=>{
+  if(isArt){try{db=await to(window.claude.use('db'),15000);if(db){const u=await to(window.claude.use('user'),8000);uid=u&&typeof u.id==='function'?await to(u.id(),8000):null}}catch(e){db=null}mode=db&&uid?'db':'off'}
+  else mode=/^https?:$/.test(location.protocol)?'api':'off';
+ })();
+ const fail=c=>Object.assign(new Error(c),{code:c});
+ const say=(t,bad)=>{msg.hidden=false;msg.className=bad?'ok bad':'ok';msg.textContent=t};
+ f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const n=$('f-name').value.trim(),c=$('f-contact').value.trim(),m=$('f-msg').value.trim(),k=Math.max(0,$('f-topic').selectedIndex);
+  if(!n||!c||!m)return say('Bạn điền giúp mình tên, cách liên hệ và lời nhắn nhé.',1);
+  const old=btn.textContent;btn.disabled=true;btn.textContent='Đang gửi...';
+  try{
+   await ready;
+   if(mode==='api'){
+    const r=await to(fetch('/api/thu',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({p:pid,n,c,k,m,web:$('f-web').value})}),15000);
+    let j={};try{j=await r.json()}catch(x){}
+    if(!r.ok)throw fail(j.error||(r.status===404?'off':'loi'));
+   }else if(mode==='db'){
+    const ref=db.collection('thu').doc(uid);
+    const snap=await to(ref.get(),10000);
+    if(!snap.exists&&snap.metadata&&snap.metadata.fromCache)throw fail('cham');
+    const cur=snap.exists?snap.data():null;
+    const list=cur&&Array.isArray(cur.list)?cur.list.slice(-19).map(x=>Object.assign({},x)):[];
+    const t=Date.now();
+    list.push({i:t.toString(36)+Math.random().toString(36).slice(2,6),n:n.slice(0,40),c:c.slice(0,80),k,m:m.slice(0,1500),t});
+    await to(ref.set({list,t}),15000);
+   }else throw fail('off');
+   f.reset();say('Đã gửi rồi nha! Mình đọc xong sẽ liên hệ lại với bạn sớm.');
+   if(owner)load();
+  }catch(err){
+   const c=err&&err.code;
+   say(c==='nhanh-qua'||c==='nhieu-qua'?'Bạn gửi hơi nhiều rồi, đợi một lát rồi gửi tiếp nhé.':c==='thieu'?'Bạn điền giúp mình tên, cách liên hệ và lời nhắn nhé.':c==='off'||c==='chua-ket-noi'?'Hộp thư đang bảo trì, bạn nhắn Zalo hoặc email giúp mình nhé.':'Chưa gửi được, bạn thử lại hoặc nhắn Zalo giúp mình nhé.',1);
+  }finally{btn.disabled=false;btn.textContent=old}
+ });
+
+ /* Hộp thư: chỉ hiện cho chủ trang */
+ const box=$('hopthu'),ul=$('htList'),note=$('htNote'),badge=$('htNew'),lock=$('htLock');
+ let owner=false,key=ls.g('nmd-thu-k')||'',items=[];
+ const fmt=t=>{try{return new Date(t).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'})}catch(e){return''}};
+ function el(tag,cls,txt){const x=document.createElement(tag);if(cls)x.className=cls;if(txt!=null)x.textContent=txt;return x}
+ function reply(c){
+  const s=String(c).trim();
+  if(/^[^\s@<>"']+@[^\s@<>"']+\.[a-z]{2,}$/i.test(s))return{h:'mailto:'+encodeURIComponent(s),t:'Trả lời email'};
+  const d=s.replace(/[\s.\-()]/g,'').replace(/^\+84/,'0');
+  if(/^0\d{9,10}$/.test(d))return{h:'https://zalo.me/'+d,t:'Nhắn Zalo'};
+  return null;
+ }
+ function render(){
+  const seen=+ls.g('nmd-thu-seen')||0;
+  const fresh=items.filter(x=>x.t>seen).length;
+  badge.hidden=!fresh;badge.textContent=fresh+' mới';
+  ul.textContent='';
+  if(!items.length)ul.append(el('li','ht-empty','Chưa có lời nhắn nào.'));
+  for(const x of items){
+   const li=el('li','ht-it'+(x.t>seen?' new':''));
+   const top=el('div','ht-top');top.append(el('b','',x.n||'Ẩn danh'),el('span','ht-tp',TOP[x.k]||'Khác'),el('span','ht-tm',fmt(x.t)));
+   const ct=el('div','ht-ct');ct.append(el('span','',x.c||''));
+   const r=reply(x.c||'');if(r){const a=el('a','',r.t);a.href=r.h;a.target='_blank';a.rel='noopener';ct.append(a)}
+   const del=el('button','ht-x','Xoá');del.type='button';
+   del.addEventListener('click',()=>{if(!del.classList.contains('sure')){del.classList.add('sure');del.textContent='Chắc chưa? Bấm lần nữa để xoá';setTimeout(()=>{del.classList.remove('sure');del.textContent='Xoá'},4000);return}remove(x,del)});
+   li.append(top,ct,el('p','ht-m',x.m||''),del);ul.append(li);
+  }
+  const mx=items.reduce((a,x)=>Math.max(a,x.t||0),seen);ls.s('nmd-thu-seen',String(mx));
+ }
+ async function remove(x,b){
+  b.disabled=true;
+  try{
+   if(mode==='api'){
+    const r=await to(fetch('/api/thu',{method:'POST',headers:{'content-type':'application/json','x-hop-thu':key},body:JSON.stringify({a:'xoa',i:x.i})}),15000);
+    if(!r.ok)throw fail('loi');
+   }else if(mode==='db'){
+    const ref=db.collection('thu').doc(x.u);const snap=await to(ref.get(),10000);
+    if(snap.exists){const d=snap.data();const list=(Array.isArray(d.list)?d.list:[]).filter(y=>y.i!==x.i).map(y=>Object.assign({},y));
+     if(list.length)await to(ref.set({list,t:d.t||0}),15000);else await to(ref.delete(),15000)}
+   }
+   items=items.filter(y=>!(y.i===x.i&&y.u===x.u));render();
+  }catch(e){b.disabled=false;note.textContent='Chưa xoá được, bạn thử lại nhé.'}
+ }
+ async function load(){
+  await ready;
+  try{
+   if(mode==='db'){
+    const qs=await to(db.collection('thu').get(),12000);
+    const all=[];qs.docs.forEach(d=>{const v=d.data();(Array.isArray(v.list)?v.list:[]).forEach(x=>all.push(Object.assign({u:d.id},x)))});
+    owner=true;items=all.sort((a,b)=>b.t-a.t);box.hidden=false;lock.hidden=true;render();
+   }else if(mode==='api'){
+    if(!key){box.hidden=false;lock.hidden=false;ul.textContent='';badge.hidden=true;return}
+    const r=await to(fetch('/api/thu',{headers:{'x-hop-thu':key},cache:'no-store'}),15000);
+    let j={};try{j=await r.json()}catch(x){}
+    box.hidden=false;
+    if(r.status===401){ls.d('nmd-thu-k');key='';lock.hidden=false;ul.textContent='';note.textContent='Mã hộp thư chưa đúng, bạn nhập lại nhé.';return}
+    if(r.status===503&&j.error==='chua-mo'){lock.hidden=true;ul.textContent='';note.textContent='Hộp thư trên web chưa có mã nên đang khoá. Lời nhắn vẫn được lưu an toàn.';return}
+    if(!r.ok)throw fail('loi');
+    owner=true;lock.hidden=true;note.textContent='Chỉ mình bạn thấy hộp thư này. Người khác chỉ gửi được, không đọc được.';
+    items=(Array.isArray(j.list)?j.list:[]).sort((a,b)=>b.t-a.t);render();
+   }
+  }catch(e){if(owner||!box.hidden){note.textContent='Chưa tải được hộp thư, bấm Tải lại nhé.'}}
+ }
+ $('htReload').addEventListener('click',load);
+ $('htOpen').addEventListener('click',()=>{const v=$('htKey').value;if(!v)return;key=v;ls.s('nmd-thu-k',v);$('htKey').value='';load()});
+ $('htKey').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('htOpen').click()}});
+ if(isArt||key||/[?&]hopthu\b/.test(location.search))load();
+})();
 
 // thông điệp may mắn
 (function(){const box=document.getElementById('lucky');if(!box)return;
