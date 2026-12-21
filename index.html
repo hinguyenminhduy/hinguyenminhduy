@@ -5069,18 +5069,6 @@ Hãy viết kịch bản clip 30–45 giây gồm:
         <div><span><small>Email</small><b id="mail">hi.nguyenminhduy@gmail.com</b></span><button class="copy" data-copy="mail">Sao chép</button></div>
         <div><span><small>Điện thoại / Zalo</small><b id="zalo">0816 554 700</b></span><span style="display:flex;gap:6px"><a class="copy" style="text-decoration:none;background:#0068ff;border-color:#0068ff;color:#fff" href="https://zalo.me/0816554700" target="_blank" rel="noopener">Nhắn Zalo</a><button class="copy" data-copy="zalo">Sao chép</button></span></div>
       </div>
-      <div style="height:16px"></div>
-      <form id="form" novalidate>
-        <h3>Gửi lời nhắn</h3>
-        <label for="f-name">Tên của bạn<input id="f-name" required placeholder="Ví dụ: Lan Anh"></label>
-        <label for="f-contact">Email hoặc số điện thoại<input id="f-contact" required placeholder="Để mình liên hệ lại"></label>
-        <label for="f-topic">Bạn cần gì?
-          <select id="f-topic"><option>Hợp tác content</option><option>Dựng phim, chỉnh ảnh, chỉnh nhạc</option><option>Thiết kế, viết nội dung</option><option>Develop, AI, kinh doanh số</option><option>Rủ đánh cầu lông</option><option>Chỉ muốn chào thôi</option></select>
-        </label>
-        <label for="f-msg">Lời nhắn<textarea id="f-msg" required placeholder="Kể sơ qua ý tưởng, thời gian, địa điểm..."></textarea></label>
-        <button class="btn solid" type="submit">Gửi lời nhắn</button>
-        <div id="formmsg" hidden></div>
-      </form>
     </div>
   </div>
 </div>
@@ -5522,13 +5510,6 @@ document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{
  try{navigator.clipboard.writeText(el.textContent).then(done,sel)}catch(e){sel()}
 }));
 
-/* form */
-document.getElementById('form').addEventListener('submit',e=>{
- e.preventDefault();const m=document.getElementById('formmsg');
- const miss=['f-name','f-contact','f-msg'].filter(id=>!document.getElementById(id).value.trim());
- m.hidden=false;m.className='ok';
- m.textContent=miss.length?'Bạn điền giúp mình tên, cách liên hệ và lời nhắn nhé.':'Đây là bản xem thử nên lời nhắn chưa được gửi đi. Khi web chạy thật, form này sẽ chuyển thẳng tới email của Duy.';
-});
 
 // thông điệp may mắn
 (function(){const box=document.getElementById('lucky');if(!box)return;
