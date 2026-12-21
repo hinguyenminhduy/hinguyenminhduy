@@ -8259,3 +8259,10 @@ ${coop&&N.host&&!inGame?`<div class="bm-ndiff" role="group" aria-label="Độ kh
  window.NMD_PERF={get lite(){return Object.assign({},lite)},get driven(){return driven.size},get watched(){return boxOf.size},heavy:HEAVY,rescan:scan};
 })();
 </script>
+<script id="nmd-perf-debug">
+(function(){if(!/nmdperf/.test(location.search))return;let errs=[];addEventListener('error',e=>errs.push(String(e.message).slice(0,80)));
+ const b=document.createElement('pre');b.style.cssText='position:fixed;left:4px;bottom:4px;z-index:99999;background:#000c;color:#0f0;font:11px monospace;padding:6px;margin:0;max-width:96vw;white-space:pre-wrap;pointer-events:none';document.body.appendChild(b);
+ setInterval(()=>{const P=window.NMD_PERF,A=document.getAnimations();let run=0,pau=0,heavyRun=0;for(const a of A){if(a.playState==='running'){run++;if(a.animationName&&P.heavy.has(a.animationName))heavyRun++}else if(a.playState==='paused')pau++}
+  const sh=document.getElementById('nmd-perf-css').sheet;
+  b.textContent='perf '+JSON.stringify(P.lite)+' rules:'+sh.cssRules.length+' heavyKF:'+P.heavy.size+'\ndriven:'+P.driven+' watched:'+P.watched+' pzoff:'+document.querySelectorAll('.pz-off').length+'\nanims run:'+run+' paused:'+pau+' heavyRunning:'+heavyRun+' cls:'+document.documentElement.className+'\nerr:'+errs.join(' | ')},1000)})();
+</script>
