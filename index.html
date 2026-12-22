@@ -4649,6 +4649,7 @@ button.rb-dl:disabled{opacity:.7;cursor:progress}
     <a href="#fun"><i aria-hidden="true">🌼</i>Góc giải trí</a>
   </nav>
   <section class="card bm" id="bm" aria-labelledby="bm-h">
+    <button class="bm-fsx" id="bmFsX" type="button">✕ Thoát</button>
     <button class="gt-snd fx-snd" type="button" aria-pressed="true">🔊 Có tiếng</button>
     <div class="eyebrow">Mini game</div>
     <h3 id="bm-h">Tỉ Thí <em>Cầu Lông</em> 🏸</h3>
@@ -4674,6 +4675,7 @@ button.rb-dl:disabled{opacity:.7;cursor:progress}
       <div class="bm-btns">
         <button class="btn bm-hit" id="bmHit" type="button">🏸 Đánh!</button>
         <button class="btn bm-sp" id="bmSp" type="button" style="--e:0"><span class="bm-spf" aria-hidden="true"></span><span id="bmSpT">⚡ Tuyệt chiêu</span></button>
+        <button class="bm-fsb" id="bmFsB" type="button" aria-label="Chơi toàn màn hình" title="Toàn màn hình">⛶</button>
       </div>
       <div class="bm-emo" id="bmEmo" role="group" aria-label="Gửi biểu cảm cho cả phòng" hidden><button type="button" data-e="0" aria-label="Cười">😂</button><button type="button" data-e="1" aria-label="Tức">😤</button><button type="button" data-e="2" aria-label="Khen">👍</button><button type="button" data-e="3" aria-label="Cháy">🔥</button><button type="button" data-e="4" aria-label="Ngầu">😎</button><button type="button" data-e="5" aria-label="Chơi hay lắm">GG</button></div>
       <p class="bm-tip" id="bmTip" aria-live="polite">Mẹo: trúng giữa vòng tròn nạp năng lượng gấp đôi. Phím cách để đánh, phím E tung chiêu.</p>
@@ -6647,7 +6649,7 @@ const FUNSFX=(()=>{
   const t=e.target;if(t!==cv&&t&&t.closest&&t.closest('input,textarea,select,button,a,[contenteditable="true"]'))return;
   if(state==='play'){e.preventDefault();if(!e.repeat)sp?special():tap()}else if(!sp&&t===cv&&state!=='over'){e.preventDefault();goA&&goA()}
  });
- document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});stage.addEventListener('bmpause',pause);
  addEventListener('hashchange',()=>{if(!page.classList.contains('on'))pause();else requestAnimationFrame(size)});
  if('IntersectionObserver' in window)new IntersectionObserver(es=>{if(!es[0].isIntersecting)pause()}).observe(stage);
  if('ResizeObserver' in window)new ResizeObserver(()=>size()).observe(stage);else addEventListener('resize',size);
@@ -8404,4 +8406,40 @@ ${coop&&N.host&&!inGame?`<div class="bm-ndiff" role="group" aria-label="Độ kh
  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(e=>e.classList.add('in'));return}
  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.2,rootMargin:'0px 0px -6% 0px'});
  els.forEach(e=>io.observe(e));})();
+</script>
+<style id="bm-fs-css">
+.bm-fsb{flex:none;min-height:50px;min-width:50px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;font-size:1.25rem;line-height:1;cursor:pointer;touch-action:manipulation}
+.bm-fsb:hover{border-color:var(--pink)}
+.bm-fsx{display:none}
+html.bm-fson,html.bm-fson body{overflow:hidden}
+html.bm-fson #p-game{animation:none}
+#bm.bm-fs{position:fixed;inset:0;z-index:300;margin:0!important;border:0;border-radius:0;max-width:none;width:auto;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 58px) max(12px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 16px) max(12px,env(safe-area-inset-left,0px))}
+#bm.bm-fs>*{flex-shrink:0}
+#bm.bm-fs>.eyebrow,#bm.bm-fs>.bm-sub,#bm.bm-fs .bm-fsb{display:none}
+#bm.bm-fs>h3{margin:0;font-size:1.05rem;line-height:1.3}
+#bm.bm-fs .bm-fsx{display:inline-flex;align-items:center;gap:6px;position:absolute;z-index:2;top:calc(env(safe-area-inset-top,0px) + 12px);left:max(12px,env(safe-area-inset-left,0px));min-height:38px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;touch-action:manipulation}
+#bm.bm-fs>.gt-snd{top:calc(env(safe-area-inset-top,0px) + 16px);right:max(12px,env(safe-area-inset-right,0px))}
+#bm.bm-fs .bm-stage{aspect-ratio:auto;min-height:240px;max-height:none;height:calc(100vh - 210px);height:calc(100dvh - 210px)}
+@media (max-width:620px){#bm.bm-fs .bm-stage{height:min(calc(100vh - 250px),130vw);height:min(calc(100dvh - 250px),130vw)}.bm-fsb{min-height:56px;min-width:56px;padding:0}}
+@media (max-height:500px) and (orientation:landscape){#bm.bm-fs>h3{display:none}#bm.bm-fs .bm-stage{min-height:200px;height:calc(100vh - 80px);height:calc(100dvh - 80px)}}
+</style>
+<script id="bm-fs">
+(()=>{const bm=document.getElementById('bm'),stage=document.getElementById('bmStage'),cv=document.getElementById('bmCv');if(!bm||!stage)return;
+ const H=document.documentElement,lk=document.querySelector('#p-game .fn-nav a[data-go="bm"]'),fb=document.getElementById('bmFsB'),xb=document.getElementById('bmFsX');
+ let on=false,nat=false;
+ const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+ function open(){if(on)return;on=true;H.classList.add('bm-fson');bm.classList.add('bm-fs');bm.setAttribute('role','dialog');bm.setAttribute('aria-modal','true');bm.scrollTop=0;
+  const rq=H.requestFullscreen||H.webkitRequestFullscreen;if(rq&&!fsEl()){try{const p=rq.call(H);if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+  requestAnimationFrame(()=>{try{(xb||cv).focus({preventScroll:true})}catch(e){}})}
+ function close(stay){if(!on)return;on=false;stage.dispatchEvent(new Event('bmpause'));bm.classList.remove('bm-fs');H.classList.remove('bm-fson');bm.removeAttribute('role');bm.removeAttribute('aria-modal');
+  if(fsEl()){const ex=document.exitFullscreen||document.webkitExitFullscreen;try{const p=ex&&ex.call(document);if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+  nat=false;if(!stay)requestAnimationFrame(()=>bm.scrollIntoView({block:'start'}))}
+ if(lk)lk.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();open()});
+ if(fb)fb.addEventListener('click',open);
+ if(xb)xb.addEventListener('click',()=>close());
+ addEventListener('keydown',e=>{if(on&&e.key==='Escape')close()});
+ addEventListener('hashchange',()=>{if(on)close(true)});
+ const fc=()=>{if(fsEl()){if(on)nat=true}else if(on&&nat)close()};
+ document.addEventListener('fullscreenchange',fc);document.addEventListener('webkitfullscreenchange',fc);
+})();
 </script>
