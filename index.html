@@ -5572,7 +5572,7 @@ const fit=()=>{if(!t.offsetParent)return;t.style.fontSize=MAX+'px';const w=t.scr
 fit();addEventListener('resize',fit);addEventListener('hashchange',()=>setTimeout(fit,0));if(document.fonts)document.fonts.ready.then(fit);})();
 
 /* rotating avatar tag */
-(()=>{const T=['🎬 Content Creator','🏸 Lông Thủ','🌿 Kẻ đi tìm bình yên','🤖 Dân AI & code','✂️ Dựng phim tới khuya','😂 Chuyên gia tấu hài'];let k=0;const el=document.getElementById('tagtxt');if(!el)return;
+(()=>{const T=['🎬 Content Creator','🏸 Lông Thủ','🌿 Kẻ đi tìm bình yên','🤖 Dân AI & code','✂️ Dựng phim tới khuya'];let k=0;const el=document.getElementById('tagtxt');if(!el)return;
 setInterval(()=>{el.classList.add('out');setTimeout(()=>{k=(k+1)%T.length;el.textContent=T[k];el.classList.remove('out')},280)},2600)})();
 
 /* resource filter */
