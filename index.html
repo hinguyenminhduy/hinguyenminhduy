@@ -5906,8 +5906,11 @@ const FUNSFX=(()=>{
   {k:'long',n:'Bé Uyên',t:'Nữ hoàng sân cầu',e:'👧',c:'#ff5fa2',sh:'#ff7eb6',ar:'#ffa6cf',so:'#ffffff',hc:'#7a4a2a',st:'pig',jn:'UYÊN',no:'7',lv:5,hp:180,err:.05,atk:1.2,sp:1.46,xu:120,u:{fire7:'🎀 CÚ ĐẬP KẸO NGỌT!',tornado:'🌪️ CƠN LỐC HỒNG!',dragon:'💖 TRÁI TIM BÙNG CHÁY!'},q:['Hihi, trúng rồi nè! 🎀','Bé Uyên giỏi chưa! 😆'],tip:'Bé Uyên nhỏ mà có võ: nhanh như gió, đỡ chiêu rất giỏi. Nổi giận là mở 💖 Trái Tim Bùng Cháy!'},
   {k:'duy',duy:1,n:'Duy',t:'Thần Cầu · Trùm cuối',e:'👑',c:'#da291c',lv:4,hp:220,err:.03,atk:1.25,sp:1.5,xu:200,q:['😎 Dễ ợt!','😏 Non lắm!','🤭 Chưa đủ trình!'],tip:'Trùm cuối! Duy lên cấp mỗi 5 quả, biết tung tuyệt chiêu và đỡ chiêu phản đòn.'}];
  const DUYF=Object.assign({},BOTS[7],{lv:1,t:'Đấu tự do'});
- /* Bản siêu khó (21/12): cầu nhanh hơn nhiều, vòng đánh hẹp, đối thủ ít đánh hỏng, nhiều máu, đánh đau; khó ngay từ màn 1 */
- const HARD={hp:1.6,hpMin:140,atk:1.6,atkMin:1.4,err:.15},bHP=b=>Math.max(HARD.hpMin,Math.round(b.hp*HARD.hp));
+ /* Bản siêu khó (21/12): cầu nhanh hơn nhiều, vòng đánh hẹp, đối thủ ít đánh hỏng, nhiều máu, đánh đau */
+ /* 22/12: màn 1-4 dễ thở hơn, tăng dần từng màn; màn 5-8 giữ nguyên độ khó */
+ const EZ=[{hp:.5,atk:.55,err:4,sp:-.5,win:1.5,dl:-2},{hp:.6,atk:.65,err:3,sp:-.38,win:1.38,dl:-2},{hp:.72,atk:.77,err:2.2,sp:-.25,win:1.25,dl:-1},{hp:.85,atk:.88,err:1.5,sp:-.12,win:1.12,dl:-1}];
+ const ezOf=b=>EZ[BOTS.indexOf(b)]||null,ez=k=>{const e=mode==='camp'&&ezOf(B);return e?e[k]:(k==='sp'||k==='dl'?0:1)};
+ const HARD={hp:1.6,hpMin:140,atk:1.6,atkMin:1.4,err:.15},bHP=b=>{const e=ezOf(b);return Math.round(Math.max(HARD.hpMin,Math.round(b.hp*HARD.hp))*(e?e.hp:1))};
  /* Cửa hàng: vợt (có chiêu riêng), áo đấu, băng rôn; mỗi món một kiểu bổ trợ */
  const SHOP=[
   {k:'tap',cat:'rk',n:'Vợt Tập Sự',p:0,c:'#ff8a00',c2:'#ffd23f',d:'Vợt đầu tiên, nhẹ tay dễ đánh.'},
@@ -5960,8 +5963,8 @@ const FUNSFX=(()=>{
  function theme(){const c=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim(),m=c.match(/^#([0-9a-f]{6})$/i);let l=255;if(m){const n=parseInt(m[1],16);l=(n>>16)*.299+(n>>8&255)*.587+(n&255)*.114}dark=l<110}
  const pHit=x=>({x:x+30*s,y:GY-112*s}),oHit=x=>({x:x-30*s,y:GY-112*s});
  const bz=(u,a,c,b)=>(1-u)*(1-u)*a+2*u*(1-u)*c+u*u*b,bzd=(u,a,c,b)=>2*(1-u)*(c-a)+2*u*(b-c);
- const spd=()=>mode==='camp'?Math.min(2.8,2+(B.sp-1)+hits*.012+(dlv-B.lv-2)*.04):Math.min(2.8,1.9+hits*.02+(dlv-3)*.04);
- const win=()=>{const q=Math.sqrt(spd()),k=winK()*(1-.03*(dlv-1))*(sh&&sh.ult&&sh.dir===1?.8:1);return[Math.max(.022,.045/q*k),Math.max(.045,.09/q*k)]};
+ const spd=()=>mode==='camp'?Math.min(2.8,2+(B.sp-1)+ez('sp')+hits*.012+(dlv-B.lv-2)*.04):Math.min(2.8,1.9+hits*.02+(dlv-3)*.04);
+ const win=()=>{const q=Math.sqrt(spd()),k=winK()*ez('win')*(1-.03*(dlv-1))*(sh&&sh.ult&&sh.dir===1?.8:1);return[Math.max(.022,.045/q*k),Math.max(.045,.09/q*k)]};
  const oc=()=>B.duy?DUY[dlv-1][1]:rage?'#ff2d55':B.c;
  function size(){
   const r=stage.getBoundingClientRect();if(r.width<10)return;
@@ -6058,7 +6061,7 @@ const FUNSFX=(()=>{
  function start(){
   loadAv();score=0;combo=0;hits=0;sh=null;trail=[];parts=[];pops=[];P.x=P.tx=HOME;O.x=O.tx=OHOME;P.lean=O.lean=0;O.stun=P.stun=0;hold=0;
   P.ko=O.ko=0;P.kot=O.kot=false;P.hurt=O.hurt=0;O.frz=0;fin=false;rage=false;
-  dlv=mode==='camp'?Math.min(6,B.lv+2):3;en=Math.min(100,(plv>=10?50:0)+stC.en0);armed=false;mvI=0;spN=0;dEn=40;dUlt=0;shield=null;xp0=xp;plv0=plv;ts=1;slow=0;bans=[];flash=null;shocks=[];bolts=[];pillar=null;
+  dlv=mode==='camp'?Math.max(1,Math.min(6,B.lv+2+ez('dl'))):3;en=Math.min(100,(plv>=10?50:0)+stC.en0);armed=false;mvI=0;spN=0;dEn=40;dUlt=0;shield=null;xp0=xp;plv0=plv;ts=1;slow=0;bans=[];flash=null;shocks=[];bolts=[];pillar=null;
   if(mode==='camp'){pMax=100+stC.hp;pHP=pLag=pMax;oHP=oLag=bHP(B)}
   else{lives=2+Math.min(2,Math.floor(stC.hp/20));const lb=$('bmLives');lb.innerHTML='<i>🏸</i>'.repeat(lives);eL=[...lb.children]}
   stage.classList.toggle('camp',mode==='camp');
@@ -6226,7 +6229,7 @@ const FUNSFX=(()=>{
   if(Math.random()<stC.dodge){pop('🥷 Né được! Không sao',Math.max(80*s,p.x+40*s),GY-60*s,'#00b4d8',1.1);sparks(P.x,GY-40*s,RM()?3:10,['#00d4ff','#ffffff'],{up:1,v:.6});later(1.1,serve);hud();return}
   pop(pick(['Lọt rồi!','Ối, hụt!','Tiếc ghê!']),Math.max(50*s,p.x+20*s),GY-40*s,'#ff6f61',1.1);
   if(mode==='camp'){
-   const d=Math.round((wu?(wu==='counter'?28:32):ds?24:18)*Math.max(HARD.atkMin,B.atk*HARD.atk)*(1-stC.def));hud();
+   const d=Math.round((wu?(wu==='counter'?28:32):ds?24:18)*Math.max(HARD.atkMin,B.atk*HARD.atk)*ez('atk')*(1-stC.def));hud();
    if(dmgMe(d)){koMe();return}
    tip.textContent=pHP<pMax*.3?'Máu sắp cạn, bình tĩnh canh vòng tròn nha!':'Mất '+d+' máu. Nhìn vòng tròn khít với cầu rồi hãy đánh.';later(1.1,serve);return;
   }
@@ -6252,7 +6255,7 @@ const FUNSFX=(()=>{
      else{score+=5;hud(true);pop('Duy đỡ hụt! +5',W*.7,GY-150*s,'#ff8a00',1.3)}
      later(1,()=>{O.tx=OHOME;serve()});
     }
-    else if(mode==='camp'&&Math.random()<B.err*HARD.err*(rage?.6:1))botErr(p);
+    else if(mode==='camp'&&Math.random()<B.err*HARD.err*ez('err')*(rage?.6:1))botErr(p);
     else{O.sw=0;FUNSFX.ai();aiShot(p)}
    }
   }else if(sh.dir===0){if(u>=1)errLand(p)}
