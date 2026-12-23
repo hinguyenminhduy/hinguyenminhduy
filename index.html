@@ -3559,6 +3559,29 @@ button.rb-dl:disabled{opacity:.7;cursor:progress}
 .xm-ban-go{flex:none;padding:10px 16px;border-radius:999px;font-weight:800;font-size:.9rem;color:#fff;background:linear-gradient(135deg,#d81f26,#f0532b);box-shadow:0 6px 14px color-mix(in srgb,#d81f26 30%,transparent);white-space:nowrap}
 @media (max-width:620px){.xm-ban{flex-wrap:wrap;gap:10px 12px;padding:18px 14px 14px}.xm-ban-ic{width:46px;height:46px;font-size:1.7rem}.xm-ban-go{width:100%;text-align:center}}
 @media (prefers-reduced-motion:reduce){.xm-ban-lights,.xm-ban-ic b{animation:none}}
+/* khung game cầu lông ở trang chủ */
+.bm-ban{position:relative;display:flex;align-items:center;gap:14px;margin:-16px 0 30px;padding:36px 18px 14px;border-radius:20px;text-decoration:none;color:var(--ink);overflow:hidden;isolation:isolate;background:linear-gradient(110deg,color-mix(in srgb,#1fae6b 16%,var(--surface)),color-mix(in srgb,#c6f432 15%,var(--surface)) 55%,color-mix(in srgb,#0fa3b1 12%,var(--surface)));border:1.5px solid color-mix(in srgb,#1fae6b 34%,var(--line));transition:transform .2s,box-shadow .2s}
+.bm-ban:hover{transform:translateY(-2px);box-shadow:0 12px 28px color-mix(in srgb,#1fae6b 20%,transparent)}
+.bm-ban-court{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,transparent calc(50% - 1px),color-mix(in srgb,#fff 55%,transparent) calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)),linear-gradient(0deg,transparent 18px,color-mix(in srgb,#fff 45%,transparent) 18px 20px,transparent 20px);opacity:.7}
+.bm-ban-net{position:absolute;left:0;right:0;top:0;height:11px;z-index:-1;pointer-events:none;border-top:3px solid #fff;background:repeating-linear-gradient(90deg,color-mix(in srgb,#14532d 35%,transparent) 0 1px,transparent 1px 6px),repeating-linear-gradient(0deg,color-mix(in srgb,#14532d 35%,transparent) 0 1px,transparent 1px 4px);box-shadow:0 2px 0 color-mix(in srgb,#14532d 18%,transparent)}
+.bm-ban-fly{position:absolute;left:24px;right:44px;top:13px;height:22px;z-index:-1;pointer-events:none}
+.bm-ban-x{position:absolute;inset:0;animation:bmbx 2.4s linear infinite alternate}
+.bm-ban-y{position:absolute;left:0;top:0;animation:bmby 2.4s infinite}
+.bm-ban-r{display:block;width:16px;height:16px;animation:bmbr 4.8s linear infinite;filter:drop-shadow(0 2px 2px rgba(20,60,30,.25))}
+.bm-ban-r svg{display:block;width:100%;height:100%}
+@keyframes bmbx{from{transform:translateX(0)}to{transform:translateX(100%)}}
+@keyframes bmby{0%{transform:translateY(9px);animation-timing-function:cubic-bezier(.2,.7,.4,1)}50%{transform:translateY(-1px);animation-timing-function:cubic-bezier(.6,0,.8,.3)}100%{transform:translateY(9px)}}
+@keyframes bmbr{0%{transform:rotate(-130deg)}49.9%{transform:rotate(-50deg)}50%{transform:rotate(130deg)}100%{transform:rotate(50deg)}}
+.bm-ban-ic{position:relative;flex:none;width:54px;height:54px;display:grid;place-items:center;font-size:2.1rem;border-radius:16px;background:var(--surface);box-shadow:0 6px 14px rgba(20,90,50,.16)}
+.bm-ban-ic b{display:inline-block;animation:bmbsw 2.4s ease-in-out infinite;transform-origin:30% 80%}
+.bm-ban-ic i{position:absolute;right:-6px;top:-7px;font-style:normal;font-size:.62rem;font-weight:800;line-height:1;padding:3px 5px;border-radius:999px;color:#fff;background:linear-gradient(135deg,#ff8a00,#ff3e7f);box-shadow:0 3px 8px rgba(255,62,127,.3)}
+@keyframes bmbsw{0%,100%{transform:rotate(-14deg)}12%{transform:rotate(18deg)}24%{transform:rotate(-8deg)}}
+.bm-ban-t{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.bm-ban-t b{font-size:1.05rem}
+.bm-ban-t small{color:var(--muted);font-size:.86rem}
+.bm-ban-go{flex:none;padding:10px 16px;border-radius:999px;font-weight:800;font-size:.9rem;color:#fff;background:linear-gradient(135deg,#1fae6b,#0fa3b1);box-shadow:0 6px 14px color-mix(in srgb,#1fae6b 32%,transparent);white-space:nowrap}
+@media (max-width:620px){.bm-ban{flex-wrap:wrap;gap:10px 12px;padding:34px 14px 14px}.bm-ban-ic{width:46px;height:46px;font-size:1.7rem}.bm-ban-go{width:100%;text-align:center}.bm-ban-fly{left:16px;right:32px}}
+@media (prefers-reduced-motion:reduce){.bm-ban-x,.bm-ban-y,.bm-ban-r,.bm-ban-ic b{animation:none}}
 
 /* Góc giải trí: thanh lối tắt + bản gọn cho điện thoại (bản 139) */
 .fn-nav{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 20px}
@@ -3735,6 +3758,15 @@ button.rb-dl:disabled{opacity:.7;cursor:progress}
     <span class="xm-ban-t"><b>Cây mai điều ước đã nở!</b><small>Viết điều ước năm mới vào bao lì xì, treo lên cây mai cho mọi người cùng đọc<span id="xmBanN"></span>.</small></span>
     <span class="xm-ban-go">Treo lì xì →</span>
   </a>
+  <a class="bm-ban" id="bmBan" href="#game">
+    <span class="bm-ban-court" aria-hidden="true"></span>
+    <span class="bm-ban-net" aria-hidden="true"></span>
+    <span class="bm-ban-fly" aria-hidden="true"><span class="bm-ban-x"><span class="bm-ban-y"><span class="bm-ban-r"><svg viewBox="0 0 24 24"><path d="M6.5 2.5h11l-3.2 12.3H9.7z" fill="#fff" stroke="#9fb3a8" stroke-width="1"/><path d="M10 2.5l1.1 12.3M14 2.5l-1.1 12.3M7.9 7.6h8.2" stroke="#b8c8bf" stroke-width=".8" fill="none"/><circle cx="12" cy="17.6" r="4" fill="#ff8a00"/><path d="M8.6 15.4h6.8" stroke="#e0f2e8" stroke-width="1.4"/></svg></span></span></span></span>
+    <span class="bm-ban-ic" aria-hidden="true"><b>🏸</b><i>8 màn</i></span>
+    <span class="bm-ban-t"><b>Tỉ Thí Cầu Lông đã mở sân!</b><small>Leo 8 màn từ Đoàn Dự tới Duy, hoặc rủ bạn bè vào phòng đấu online.</small></span>
+    <span class="bm-ban-go">Vào trận →</span>
+  </a>
+  <script>(()=>{const b=document.getElementById('bmBan');if(!b)return;b.addEventListener('click',e=>{e.preventDefault();const go=()=>{const lk=document.querySelector('#p-game .fn-nav a[data-go="bm"]');if(lk)lk.click();else{const el=document.getElementById('bm');if(el)el.scrollIntoView({block:'start'})}};if(location.hash!=='#game'){location.hash='#game';setTimeout(go,120)}else go()})})();</script>
   <section class="ov-sec" id="kham-pha">
     <div class="eyebrow">Khám phá</div>
     <h2 style="margin-bottom:18px">Có gì trong web của mình?</h2>
