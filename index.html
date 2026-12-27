@@ -4710,6 +4710,7 @@ button.rb-dl:disabled{opacity:.7;cursor:progress}
       <div class="bm-emo" id="bmEmo" role="group" aria-label="Gửi biểu cảm cho cả phòng" hidden><button type="button" data-e="0" aria-label="Cười">😂</button><button type="button" data-e="1" aria-label="Tức">😤</button><button type="button" data-e="2" aria-label="Khen">👍</button><button type="button" data-e="3" aria-label="Cháy">🔥</button><button type="button" data-e="4" aria-label="Ngầu">😎</button><button type="button" data-e="5" aria-label="Chơi hay lắm">GG</button></div>
       <p class="bm-tip" id="bmTip" aria-live="polite">Mẹo: trúng giữa vòng tròn nạp năng lượng gấp đôi. Phím cách để đánh, phím E tung chiêu.</p>
     </div>
+    <p class="dem-bm" data-dem="bm" hidden><span aria-hidden="true">🏸</span><b>0</b> lượt chơi</p>
     <div class="bm-hub" id="bmHub">
       <div class="bm-hh">
         <div class="bm-hlv" id="bmHLv"></div>
@@ -6097,7 +6098,7 @@ const FUNSFX=(()=>{
   hud();state='play';spUI();t0=Date.now();$('bmLbSt').hidden=true;ov.hidden=true;ov.classList.remove('done');
   if(mode==='camp'){tip.textContent=B.tip;banner('⚔️ MÀN '+(stI+1)+' · '+B.n.toUpperCase(),B.t+' · ❤️ '+bHP(B)+' máu',B.c,'#6a4cff','o',1.7,1);later(1.6,serve)}
   else{tip.textContent='Đánh trúng để nạp năng lượng. Đầy thì bấm Tuyệt chiêu (phím E) rồi đánh trúng quả tới.';pop('Chuẩn bị…',W/2,H*.34,'#6a4cff',1.1);later(.9,serve)}
-  loop0();hubUI();
+  loop0();hubUI();if(window.NMD_DEM)window.NMD_DEM.hit('bm');
   try{cv.focus({preventScroll:true})}catch(e){}
  }
  const inRoom=()=>{if(!N)return false;hMsg('Bạn đang ở trong phòng online, rời phòng rồi hãy chơi một mình nha.');openTab('net');return true};
@@ -6859,6 +6860,7 @@ const FUNSFX=(()=>{
   banner('⚔️ VÀO TRẬN!',(G.m==='coop'?'Đấu 2 bot '+NDIFF[G.b].n+': ':'Đối thủ: ')+opp,'#6a4cff','#ff3e7f','p',1.7,1);
   tip.textContent=pl.filter(p=>p.sd===mine).length>1?'Cầu bay tới ai thì người đó đánh: có mũi tên vàng trên đầu là tới lượt bạn. Hạ thanh máu phe kia về 0 là thắng!':'Đánh trúng để trừ máu đối thủ, để lọt cầu là mất máu. Đầy năng lượng thì tung tuyệt chiêu (phím E)!';
   later(1.8,()=>serveIf(Math.max(0,Math.min(pl.length-1,d.sv|0))));
+  if(window.NMD_DEM)window.NMD_DEM.hit('bm');
   if(page&&!page.classList.contains('on'))location.hash='#game';
   const rc=stage.getBoundingClientRect();if(rc.top<0||rc.bottom>innerHeight)stage.scrollIntoView({behavior:RM()?'auto':'smooth',block:'center'});
   loop0();hubUI();roomUI();
@@ -8066,7 +8068,7 @@ ${coop&&N.host&&!inGame?`<div class="bm-ndiff" role="group" aria-label="Độ kh
   try{const r=await fetch(dl.getAttribute('href'));if(!r.ok)throw 0;await dlNs.save({filename:FN,data:await r.blob()})}
   catch(err){if(err&&(err.code==='declined'||err.code==='rate_limited'))return;window.open(dl.href,'_blank','noopener')}});
  let opener=null;
- function open(e){opener=e&&e.currentTarget||document.activeElement;box.hidden=false;document.documentElement.style.overflow='hidden';document.getElementById('aibox-body').scrollTop=0;setTimeout(()=>x.focus(),30)}
+ function open(e){if(box.hidden&&window.NMD_DEM)window.NMD_DEM.hit('ai');opener=e&&e.currentTarget||document.activeElement;box.hidden=false;document.documentElement.style.overflow='hidden';document.getElementById('aibox-body').scrollTop=0;setTimeout(()=>x.focus(),30)}
  function close(){box.hidden=true;document.documentElement.style.overflow='';if(opener&&opener.focus)opener.focus()}
  window.NMD_AI={open,close,count:P.length};
  document.querySelectorAll('[data-ai-open]').forEach(b=>b.addEventListener('click',open));
@@ -8403,7 +8405,7 @@ ${coop&&N.host&&!inGame?`<div class="bm-ndiff" role="group" aria-label="Độ kh
   try{if(r.tool==='film')ok=await saveCanvas(fkSafe(),'Khung-an-toan-9x16-NMD.png');
    else if(r.tool==='design'){await dsFonts();const cv=dsDraw(true),T=dsT();if(cv)ok=await saveCanvas(cv,`NMD-${T.k}-${T.w}x${T.h}.png`)}}catch(err){}
   b.disabled=false;b.innerHTML=ok?'✅ Đã tải':old;if(ok)setTimeout(()=>{if(b.isConnected)b.innerHTML=old},2400)});
- function render(id){const r=R[id];cur=id;
+ function render(id){const r=R[id];cur=id;if(window.NMD_DEM)window.NMD_DEM.hit(id);
   box.style.setProperty('--c',r.c);stage.style.setProperty('--g',r.g);
   stage.innerHTML=`<span class="rb-badge${r.soon?' soon-b':''}">${r.soon?'⏳ Sắp có':r.tool?'✅ Dùng ngay, miễn phí':'✅ Tải miễn phí'}</span>`+scene(id);
   const more=ORDER.filter(k=>k!==id).map(k=>`<button type="button" data-go="${k}"><span aria-hidden="true">${R[k].e}</span>${esc(R[k].t)}</button>`).join('')+`<button type="button" data-go="ai"><span aria-hidden="true">🤖</span>Bộ câu lệnh AI làm content</button>`;
@@ -8438,6 +8440,55 @@ ${coop&&N.host&&!inGame?`<div class="bm-ndiff" role="group" aria-label="Độ kh
  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(e=>e.classList.add('in'));return}
  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.2,rootMargin:'0px 0px -6% 0px'});
  els.forEach(e=>io.observe(e));})();
+</script>
+<style id="nmd-dem-css">
+.res[data-res]{position:relative}
+.res-v{position:absolute;top:16px;right:16px;display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:var(--chip);color:var(--muted);font-size:.76rem;font-weight:600;line-height:1.3;white-space:nowrap}
+.res-v[hidden],.dem-bm[hidden]{display:none}
+.res-v svg{flex:none;width:15px;height:15px}
+.res-v b,.dem-bm b{color:var(--ink);font-weight:800;font-variant-numeric:tabular-nums}
+.dem-bm{display:flex;align-items:center;justify-content:center;gap:6px;margin:0;color:var(--muted);font-size:.92rem;font-weight:600}
+.dem-bm b{font-size:1.08rem}
+.dem-up b{animation:demup .5s ease-out}
+@keyframes demup{40%{transform:scale(1.35);color:var(--pink)}}
+.res-v b,.dem-bm b{display:inline-block}
+@media (prefers-reduced-motion:reduce){.dem-up b{animation:none}}
+</style>
+<script id="nmd-dem">
+/* ===== Bộ đếm: lượt chơi Tỉ Thí Cầu Lông và lượt xem từng tài nguyên =====
+   Web thật (Vercel): gọi /api/dem, dữ liệu trong Upstash Redis (chung với Bảng vàng).
+   Bản xem thử trên claude.ai: kho db của artifact, mỗi người một dòng dem/<mã người>, số hiện ra là tổng các dòng. */
+(()=>{
+ const EYE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+ const els={},seen={};
+ document.querySelectorAll('[data-dem]').forEach(e=>{els[e.dataset.dem]=e});
+ document.querySelectorAll('#resgrid .res[data-res]').forEach(c=>{const s=document.createElement('span');s.className='res-v';s.hidden=true;s.innerHTML=EYE+'<b>0</b> lượt xem';c.appendChild(s);els[c.dataset.res]=s});
+ const keys=Object.keys(els);if(!keys.length)return;
+ const num=v=>{v=Math.floor(+v);return v>0&&v<1e12?v:0},fmt=n=>n.toLocaleString('vi-VN');
+ const to=(p,ms)=>Promise.race([p,new Promise((r,j)=>setTimeout(()=>j(new Error('lau')),ms))]);
+ let mode='wait',db=null,uid=null,at=0,busy=false,mineQ=Promise.resolve();
+ const ready=(async()=>{
+  if(window.claude&&typeof window.claude.use==='function'){try{db=await to(window.claude.use('db'),15000);if(db){const u=await to(window.claude.use('user'),8000);uid=u&&typeof u.id==='function'?await to(u.id(),8000):null}}catch(e){}mode=db?'db':'off'}
+  else mode=/^https?:$/.test(location.protocol)?'api':'off'})();
+ /* Số chỉ tăng trong một lần mở trang, để bản lưu tạm cũ không kéo số lùi lại */
+ function show(k,n,up){const e=els[k];if(!e)return;n=Math.max(num(n),seen[k]||0);seen[k]=n;e.querySelector('b').textContent=fmt(n);e.hidden=false;
+  if(up){e.classList.remove('dem-up');void e.offsetWidth;e.classList.add('dem-up')}}
+ async function load(){if(busy||(at&&Date.now()-at<30000))return;busy=true;
+  try{await ready;let o=null;
+   if(mode==='api'){const r=await to(fetch('/api/dem',{cache:'no-store'}),12000);if(r.ok)o=await r.json()}
+   else if(mode==='db'){const q=await to(db.collection('dem').limit(1000).get(),12000);o={};q.docs.forEach(d=>{const v=d.data()||{};keys.forEach(k=>{o[k]=(o[k]||0)+num(v[k])})})}
+   if(o){keys.forEach(k=>show(k,o[k]));at=Date.now()}}catch(e){}
+  busy=false}
+ async function add(k){await ready;
+  if(mode==='api'){const r=await fetch('/api/dem',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({k}),keepalive:true});if(!r.ok)return;const j=await r.json();if(j&&j.ok)show(k,j.n,true)}
+  else if(mode==='db'&&uid){const ref=db.collection('dem').doc(uid),c=await ref.get();if(c.metadata&&c.metadata.fromCache&&!c.exists)return;
+   const v={};const old=c.exists?c.data()||{}:{};keys.forEach(x=>{const n=num(old[x]);if(n)v[x]=n});v[k]=(v[k]||0)+1;await ref.set(v);
+   const q=await db.collection('dem').limit(1000).get();show(k,Math.max(v[k],q.docs.reduce((s,d)=>s+num((d.data()||{})[k]),0)),true)}}
+ /* Ghi lần lượt từng lượt một; bấm đúp trong 1,5 giây chỉ tính một lượt */
+ const last={};
+ window.NMD_DEM={hit(k){if(!els[k])return;const t=Date.now();if(t-(last[k]||0)<1500)return;last[k]=t;mineQ=mineQ.then(()=>to(add(k),15000)).catch(()=>{})}};
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting))load()},{rootMargin:'200px'});[document.getElementById('bm'),document.getElementById('tai-nguyen')].forEach(e=>e&&io.observe(e))}else load();
+})();
 </script>
 <style id="bm-fs-css">
 .bm-fsb{flex:none;min-height:50px;min-width:50px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;font-size:1.25rem;line-height:1;cursor:pointer;touch-action:manipulation}
